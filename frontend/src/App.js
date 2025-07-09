@@ -113,7 +113,7 @@ const Portfolio = () => {
             <div>
               <div className="bg-white rounded-lg shadow-lg p-8">
                 <p className="text-slate-600 mb-6">
-                  {profile?.bio || 'Passionate design engineer with expertise in CAD/CAM systems, parametric modeling, and standards-compliant design. Experienced in creating precise mechanical systems that meet industry standards.'}
+                  {profile?.bio || 'Passionate design engineer with expertise in CAD/CAM systems, parametric modelling, and standards-compliant design. Experienced in creating precise mechanical systems that meet industry standards.'}
                 </p>
                 <div className="space-y-4">
                   <div>
