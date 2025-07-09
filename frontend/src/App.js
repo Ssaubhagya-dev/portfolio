@@ -694,6 +694,119 @@ const Portfolio = () => {
               </div>
             )}
 
+            {adminSection === 'code' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add Code Snippet</h3>
+                <form onSubmit={handleCodeSnippetSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Title</label>
+                      <input
+                        type="text"
+                        value={codeSnippetForm.title}
+                        onChange={(e) => setCodeSnippetForm({...codeSnippetForm, title: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Parametric Bracket Design"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Language</label>
+                      <select
+                        value={codeSnippetForm.language}
+                        onChange={(e) => setCodeSnippetForm({...codeSnippetForm, language: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="cpp">C++</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Description</label>
+                    <textarea
+                      value={codeSnippetForm.description}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, description: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Explain what this code does and how it's used..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Context (Optional)</label>
+                    <input
+                      type="text"
+                      value={codeSnippetForm.project_context}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, project_context: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Used in Project XYZ for automated part generation"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Code</label>
+                    <textarea
+                      value={codeSnippetForm.code}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, code: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+                      rows="15"
+                      placeholder="Paste your code here..."
+                      required
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                  >
+                    Add Code Snippet
+                  </button>
+                </form>
+                
+                <div className="mt-12">
+                  <h4 className="text-xl font-bold text-slate-800 mb-4">Existing Code Snippets</h4>
+                  {codeSnippets.length === 0 ? (
+                    <p className="text-slate-500">No code snippets yet. Add your first snippet above!</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {codeSnippets.map(snippet => (
+                        <div key={snippet.id} className="border rounded-lg p-4 bg-gray-50">
+                          <div className="flex justify-between items-start mb-2">
+                            <h5 className="font-semibold text-slate-800">{snippet.title}</h5>
+                            <button
+                              onClick={async () => {
+                                if (confirm('Are you sure you want to delete this code snippet?')) {
+                                  try {
+                                    await axios.delete(`${API}/code-snippets/${snippet.id}`);
+                                    fetchData();
+                                  } catch (error) {
+                                    console.error('Error deleting snippet:', error);
+                                  }
+                                }
+                              }}
+                              className="text-red-500 hover:text-red-700 text-sm"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                          <p className="text-slate-600 text-sm mb-2">{snippet.description}</p>
+                          {snippet.project_context && (
+                            <p className="text-blue-600 text-sm mb-2">🔗 {snippet.project_context}</p>
+                          )}
+                          <div className="bg-slate-800 rounded p-3 overflow-x-auto">
+                            <pre className="text-green-400 text-xs">
+                              <code>{snippet.code.length > 200 ? snippet.code.substring(0, 200) + '...' : snippet.code}</code>
+                            </pre>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {adminSection === 'files' && (
               <div className="space-y-8">
                 <div className="bg-white rounded-lg shadow-lg p-8">
