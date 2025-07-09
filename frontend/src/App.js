@@ -184,7 +184,7 @@ const Portfolio = () => {
                 <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-green-500">
                   {project.images?.length > 0 && (
                     <img 
-                      src={`${BACKEND_URL}${project.images[0]}`} 
+                      src={`${BACKEND_URL}/api${project.images[0]}`} 
                       alt={project.title}
                       className="w-full h-48 object-cover cursor-pointer"
                       onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
