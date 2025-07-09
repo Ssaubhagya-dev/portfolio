@@ -388,6 +388,13 @@ const Portfolio = () => {
       result: '',
       standards: ''
     });
+    const [codeSnippetForm, setCodeSnippetForm] = useState({
+      title: '',
+      description: '',
+      code: '',
+      language: 'python',
+      project_context: ''
+    });
 
     useEffect(() => {
       if (profile) {
