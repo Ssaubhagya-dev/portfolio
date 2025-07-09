@@ -5,7 +5,7 @@
 /* Custom styles for the design portfolio */
 .hero-section {
   background: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(71, 85, 105, 0.9) 100%),
-              url('https://images.unsplash.com/photo-1721244654346-9be0c0129e36') center/cover;
+              url('https://images.unsplash.com/photo-1591439657848-9f4b9ce436b9') center/cover;
   background-attachment: fixed;
 }
 
