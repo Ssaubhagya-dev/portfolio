@@ -321,6 +321,46 @@ async def upload_project_file(project_id: str, file: UploadFile = File(...)):
     
     return {"file_url": file_url}
 
+# Future projects routes
+@api_router.post("/future-projects", response_model=FutureProject)
+async def create_future_project(project: FutureProjectCreate):
+    project_dict = project.dict()
+    project_obj = FutureProject(**project_dict)
+    await db.future_projects.insert_one(project_obj.dict())
+    return project_obj
+
+@api_router.get("/future-projects", response_model=List[FutureProject])
+async def get_future_projects():
+    projects = await db.future_projects.find().sort("created_at", -1).to_list(100)
+    return [FutureProject(**project) for project in projects]
+
+@api_router.get("/future-projects/{project_id}", response_model=FutureProject)
+async def get_future_project(project_id: str):
+    project = await db.future_projects.find_one({"id": project_id})
+    if not project:
+        raise HTTPException(status_code=404, detail="Future project not found")
+    return FutureProject(**project)
+
+@api_router.put("/future-projects/{project_id}", response_model=FutureProject)
+async def update_future_project(project_id: str, project: FutureProjectUpdate):
+    existing_project = await db.future_projects.find_one({"id": project_id})
+    if not existing_project:
+        raise HTTPException(status_code=404, detail="Future project not found")
+    
+    update_dict = {k: v for k, v in project.dict().items() if v is not None}
+    update_dict['updated_at'] = datetime.utcnow()
+    
+    await db.future_projects.update_one({"id": project_id}, {"$set": update_dict})
+    updated_project = await db.future_projects.find_one({"id": project_id})
+    return FutureProject(**updated_project)
+
+@api_router.delete("/future-projects/{project_id}")
+async def delete_future_project(project_id: str):
+    result = await db.future_projects.delete_one({"id": project_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Future project not found")
+    return {"message": "Future project deleted"}
+
 # Code snippets routes
 @api_router.post("/code-snippets", response_model=CodeSnippet)
 async def create_code_snippet(snippet: CodeSnippetCreate):
