@@ -353,33 +353,30 @@ const Portfolio = () => {
       return acc;
     }, {});
 
-    const defaultSkills = {
-      'CAD Software': ['CadQuery', 'SolidWorks', 'Fusion 360', 'Onshape'],
-      'Programming': ['Python', 'Parametric Modelling'],
-      'Standards': ['GD&T', 'ISO 2768', 'DIN EN', 'ASME Y14.5'],
-      'Analysis': ['FEA', 'CFD', 'Simulation'],
-      'Manufacturing': ['CAM', 'DFM', 'Machining']
+    // Define standard categories that should always show
+    const standardCategories = {
+      'CAD Software': [],
+      'Programming': [],
+      'Standards': [],
+      'Analysis': [],
+      'Manufacturing': []
     };
 
-    const displaySkills = Object.keys(skillCategories).length > 0 ? skillCategories : defaultSkills;
+    // Merge with actual skills, keeping standard categories
+    const displayCategories = { ...standardCategories, ...skillCategories };
 
     return (
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-6">
           <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Skills & Tools</h2>
           <div className="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {Object.entries(displaySkills).map(([category, skillList]) => (
+            {Object.entries(displayCategories).map(([category, skillList]) => (
               <div key={category} className="bg-white rounded-lg shadow-lg p-6">
                 <h3 className="text-xl font-bold text-slate-800 mb-4">{category}</h3>
                 <div className="space-y-3">
-                  {Array.isArray(skillList) ? 
-                    skillList.map((skill, index) => (
-                      <div key={index} className="flex items-center">
-                        <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
-                          {skill}
-                        </span>
-                      </div>
-                    )) :
+                  {skillList.length === 0 ? (
+                    <p className="text-slate-400 text-sm italic">No skills added yet</p>
+                  ) : (
                     skillList.map((skill, index) => (
                       <div key={index} className="flex items-center justify-between">
                         <span className="text-slate-700">{skill.name}</span>
@@ -388,7 +385,7 @@ const Portfolio = () => {
                         </span>
                       </div>
                     ))
-                  }
+                  )}
                 </div>
               </div>
             ))}
