@@ -515,7 +515,7 @@ const Portfolio = () => {
 
   const [adminPassword, setAdminPassword] = useState('');
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
-  const ADMIN_PASSWORD = 'admin123'; // Change this to your preferred password
+  const ADMIN_PASSWORD = 'admin'; // Simple password - you can change this
 
   const handleAdminLogin = (e) => {
     e.preventDefault();
