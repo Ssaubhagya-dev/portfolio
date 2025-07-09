@@ -1224,7 +1224,8 @@ const Portfolio = () => {
                 </form>
               </div>
             )}
-          </div>
+            </div>
+          )}
         </div>
       </section>
     );
