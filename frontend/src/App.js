@@ -448,7 +448,7 @@ const Portfolio = () => {
   const ContactSection = () => (
     <section className="py-20 bg-slate-800 text-white">
       <div className="container mx-auto px-6">
-        <h2 className="text-4xl font-bold mb-12 text-center">Contact & Resume</h2>
+        <h2 className="text-4xl font-bold mb-12 text-center">Contact & CV</h2>
         <div className="max-w-4xl mx-auto text-center">
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div>
