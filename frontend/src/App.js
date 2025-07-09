@@ -554,6 +554,28 @@ const Portfolio = () => {
       }
     };
 
+    const handleFutureProjectSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/future-projects`, futureProjectForm);
+        alert('Future project created successfully!');
+        setFutureProjectForm({
+          title: '',
+          description: '',
+          status: 'Planning',
+          expected_completion: '',
+          technologies: [],
+          goals: '',
+          challenges: '',
+          progress_percentage: 0
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating future project:', error);
+        alert('Error creating future project');
+      }
+    };
+
     const handleFileUpload = async (file, type, projectId = null) => {
       const formData = new FormData();
       formData.append('file', file);
