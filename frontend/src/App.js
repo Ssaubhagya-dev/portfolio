@@ -144,8 +144,8 @@ const Portfolio = () => {
             </div>
             <div className="workspace-image">
               <img 
-                src="https://images.pexels.com/photos/3889053/pexels-photo-3889053.jpeg" 
-                alt="Engineering Workspace" 
+                src="https://images.unsplash.com/photo-1657972170499-3376d9eb8f65" 
+                alt="Programming Workspace" 
                 className="rounded-lg shadow-lg"
               />
             </div>
