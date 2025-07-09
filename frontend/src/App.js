@@ -268,6 +268,165 @@ const Portfolio = () => {
     );
   };
 
+  const CodeSnippetsSection = () => (
+    <section className="py-20 bg-white">
+      <div className="container mx-auto px-6">
+        <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Code Snippets</h2>
+        <div className="max-w-6xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-slate-900 rounded-lg p-6 shadow-lg">
+              <h3 className="text-xl font-bold text-white mb-4">Parametric Bracket Design</h3>
+              <div className="bg-slate-800 rounded p-4 overflow-x-auto">
+                <pre className="text-sm text-green-400">
+                  <code>{`import cadquery as cq
+
+# Create parametric bracket
+def create_bracket(width=50, height=30, thickness=5):
+    bracket = (
+        cq.Workplane("XY")
+        .box(width, height, thickness)
+        .faces(">Z")
+        .workplane()
+        .circle(8)
+        .cutThruAll()
+        .faces(">X")
+        .workplane()
+        .circle(5)
+        .cutThruAll()
+    )
+    return bracket
+
+# Generate bracket with custom dimensions
+result = create_bracket(width=60, height=40, thickness=8)`}</code>
+                </pre>
+              </div>
+            </div>
+            
+            <div className="bg-slate-900 rounded-lg p-6 shadow-lg">
+              <h3 className="text-xl font-bold text-white mb-4">Threaded Rod Assembly</h3>
+              <div className="bg-slate-800 rounded p-4 overflow-x-auto">
+                <pre className="text-sm text-green-400">
+                  <code>{`import cadquery as cq
+
+# Create threaded rod with nuts
+def threaded_assembly(length=100, diameter=8):
+    # Main rod
+    rod = (
+        cq.Workplane("XY")
+        .circle(diameter/2)
+        .extrude(length)
+    )
+    
+    # Hex nuts
+    nut = (
+        cq.Workplane("XY")
+        .polygon(6, diameter*1.5)
+        .extrude(diameter*0.8)
+        .faces(">Z")
+        .circle(diameter/2)
+        .cutThruAll()
+    )
+    
+    # Assembly
+    assembly = rod.union(nut.translate((0,0,10)))
+    return assembly`}</code>
+                </pre>
+              </div>
+            </div>
+            
+            <div className="bg-slate-900 rounded-lg p-6 shadow-lg">
+              <h3 className="text-xl font-bold text-white mb-4">Gear Generation</h3>
+              <div className="bg-slate-800 rounded p-4 overflow-x-auto">
+                <pre className="text-sm text-green-400">
+                  <code>{`import cadquery as cq
+import math
+
+# Parametric gear generator
+def create_gear(teeth=20, module=2, thickness=10):
+    # Calculate gear dimensions
+    pitch_diameter = teeth * module
+    outer_diameter = pitch_diameter + 2 * module
+    
+    # Create gear profile
+    gear = (
+        cq.Workplane("XY")
+        .circle(outer_diameter/2)
+        .extrude(thickness)
+        .faces(">Z")
+        .circle(5)  # Center hole
+        .cutThruAll()
+    )
+    
+    # Add gear teeth (simplified)
+    for i in range(teeth):
+        angle = (360 / teeth) * i
+        tooth = (
+            cq.Workplane("XY")
+            .transformed(rotate=(0,0,angle))
+            .rect(2, module*1.5)
+            .extrude(thickness)
+        )
+        gear = gear.cut(tooth)
+    
+    return gear`}</code>
+                </pre>
+              </div>
+            </div>
+            
+            <div className="bg-slate-900 rounded-lg p-6 shadow-lg">
+              <h3 className="text-xl font-bold text-white mb-4">Automated Part Array</h3>
+              <div className="bg-slate-800 rounded p-4 overflow-x-auto">
+                <pre className="text-sm text-green-400">
+                  <code>{`import cadquery as cq
+
+# Create array of parts with variations
+def create_part_array(rows=3, cols=3, spacing=25):
+    parts = []
+    
+    for i in range(rows):
+        for j in range(cols):
+            # Create base part
+            part = (
+                cq.Workplane("XY")
+                .box(15, 15, 10)
+                .faces(">Z")
+                .circle(3)
+                .cutThruAll()
+            )
+            
+            # Position part in array
+            x_pos = j * spacing
+            y_pos = i * spacing
+            positioned_part = part.translate((x_pos, y_pos, 0))
+            parts.append(positioned_part)
+    
+    # Combine all parts
+    result = parts[0]
+    for part in parts[1:]:
+        result = result.union(part)
+    
+    return result`}</code>
+                </pre>
+              </div>
+            </div>
+          </div>
+          
+          <div className="mt-12 text-center">
+            <div className="bg-blue-50 rounded-lg p-8">
+              <h3 className="text-2xl font-bold text-slate-800 mb-4">Parametric Design Philosophy</h3>
+              <p className="text-slate-600 max-w-4xl mx-auto">
+                "Code-driven CAD allows for precise control over design parameters, enabling rapid iteration and 
+                optimization. Every dimension, every feature, and every relationship can be mathematically defined 
+                and automatically updated. This approach ensures design consistency, reduces errors, and enables 
+                powerful automation workflows that traditional GUI-based CAD tools cannot match."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
   const ContactSection = () => (
     <section className="py-20 bg-slate-800 text-white">
       <div className="container mx-auto px-6">
