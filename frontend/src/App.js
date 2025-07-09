@@ -20,17 +20,19 @@ const Portfolio = () => {
 
   const fetchData = async () => {
     try {
-      const [profileRes, projectsRes, skillsRes, codeSnippetsRes] = await Promise.all([
+      const [profileRes, projectsRes, skillsRes, codeSnippetsRes, futureProjectsRes] = await Promise.all([
         axios.get(`${API}/profile`).catch(() => ({ data: null })),
         axios.get(`${API}/projects`).catch(() => ({ data: [] })),
         axios.get(`${API}/skills`).catch(() => ({ data: [] })),
-        axios.get(`${API}/code-snippets`).catch(() => ({ data: [] }))
+        axios.get(`${API}/code-snippets`).catch(() => ({ data: [] })),
+        axios.get(`${API}/future-projects`).catch(() => ({ data: [] }))
       ]);
       
       setProfile(profileRes.data);
       setProjects(projectsRes.data);
       setSkills(skillsRes.data);
       setCodeSnippets(codeSnippetsRes.data);
+      setFutureProjects(futureProjectsRes.data);
     } catch (error) {
       console.error('Error fetching data:', error);
     } finally {
