@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Images Upload - Design Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .project-section {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .project-section:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .project-section.has-images {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .project-info h3 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .project-info p {
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+        
+        .project-stats {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .upload-area {
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .upload-area:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .upload-area.dragover {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
+        .status.loading {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .image-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .image-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        .main-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            background: #10b981;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .back-link {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .back-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0 15px;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+        }
+        
+        .instructions {
+            background: #fffbeb;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .instructions h3 {
+            color: #92400e;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            color: #92400e;
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🖼️ Project Images Upload</h1>
+            <p>Upload images for your specific projects</p>
+        </div>
+        
+        <div class="content">
+            <div class="instructions">
+                <h3>📋 How it works:</h3>
+                <ul>
+                    <li><strong>First image uploaded</strong> becomes the main project image</li>
+                    <li><strong>Additional images</strong> show when visitors click "Show More"</li>
+                    <li><strong>Drag & drop</strong> multiple images at once</li>
+                    <li><strong>Supported formats:</strong> JPG, PNG, GIF, WebP</li>
+                </ul>
+            </div>
+            
+            <div id="projects-container">
+                <div class="empty-state">
+                    <div style="font-size: 3rem; margin-bottom: 20px;">⏳</div>
+                    <p>Loading your projects...</p>
+                </div>
+            </div>
+            
+            <div class="back-link">
+                <a href="/">← Back to Portfolio</a>
+                <a href="/upload.html">Profile & Resume Upload</a>
+                <a href="/clean.html">Clean Database</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api';
+        
+        let projects = [];
+        
+        async function loadProjects() {
+            try {
+                const response = await fetch(`${API_BASE}/projects`);
+                projects = await response.json();
+                displayProjects();
+            } catch (error) {
+                console.error('Failed to load projects:', error);
+                document.getElementById('projects-container').innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 3rem; margin-bottom: 20px;">❌</div>
+                        <p>Failed to load projects. Please check your connection.</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function displayProjects() {
+            const container = document.getElementById('projects-container');
+            
+            if (projects.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div style="font-size: 3rem; margin-bottom: 20px;">📝</div>
+                        <p>No projects found. Create some projects first using the admin panel.</p>
+                        <a href="/#admin" style="color: #3b82f6; text-decoration: none;">Go to Admin Panel</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = projects.map(project => `
+                <div class="project-section ${project.images && project.images.length > 0 ? 'has-images' : ''}" id="project-${project.id}">
+                    <div class="project-header">
+                        <div class="project-info">
+                            <h3>${project.title}</h3>
+                            <p><strong>Role:</strong> ${project.role}</p>
+                            <p>${project.summary}</p>
+                        </div>
+                        <div class="project-stats">
+                            <div>${project.images ? project.images.length : 0} images</div>
+                            <div style="font-size: 0.8rem;">Created: ${new Date(project.created_at).toLocaleDateString()}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="upload-area" onclick="document.getElementById('input-${project.id}').click()">
+                        <input type="file" id="input-${project.id}" class="file-input" accept="image/*" multiple>
+                        <div style="font-size: 2rem; margin-bottom: 10px;">📸</div>
+                        <p>Click to select images or drag & drop here</p>
+                        <button type="button" class="upload-btn">Choose Images</button>
+                    </div>
+                    
+                    <div class="status" id="status-${project.id}"></div>
+                    
+                    ${project.images && project.images.length > 0 ? `
+                        <div class="image-preview">
+                            ${project.images.map((image, index) => `
+                                <div class="image-item">
+                                    ${index === 0 ? '<div class="main-badge">MAIN</div>' : ''}
+                                    <img src="https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api${image}" alt="Project Image ${index + 1}">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            
+            // Add event listeners for file inputs
+            projects.forEach(project => {
+                const input = document.getElementById(`input-${project.id}`);
+                input.addEventListener('change', (e) => handleFileUpload(project.id, e.target.files));
+                
+                // Add drag and drop
+                const uploadArea = input.parentElement;
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+                
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('dragover');
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    handleFileUpload(project.id, e.dataTransfer.files);
+                });
+            });
+        }
+        
+        function showStatus(projectId, message, type) {
+            const statusEl = document.getElementById(`status-${projectId}`);
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+            
+            if (type !== 'loading') {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        async function handleFileUpload(projectId, files) {
+            const fileArray = Array.from(files);
+            if (fileArray.length === 0) return;
+            
+            showStatus(projectId, `⏳ Uploading ${fileArray.length} image(s)...`, 'loading');
+            
+            let uploaded = 0;
+            let failed = 0;
+            
+            for (const file of fileArray) {
+                if (!file.type.startsWith('image/')) {
+                    failed++;
+                    continue;
+                }
+                
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                try {
+                    const response = await fetch(`${API_BASE}/projects/${projectId}/images`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    if (response.ok) {
+                        uploaded++;
+                    } else {
+                        failed++;
+                    }
+                } catch (error) {
+                    failed++;
+                }
+            }
+            
+            // Show result
+            if (failed === 0) {
+                showStatus(projectId, `✅ Successfully uploaded ${uploaded} image(s)!`, 'success');
+            } else {
+                showStatus(projectId, `⚠️ Uploaded ${uploaded}, failed ${failed}`, 'error');
+            }
+            
+            // Reload projects to show new images
+            setTimeout(() => {
+                loadProjects();
+            }, 2000);
+        }
+        
+        // Load projects when page loads
+        loadProjects();
+    </script>
+</body>
+</html>
