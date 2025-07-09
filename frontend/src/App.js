@@ -492,19 +492,19 @@ const Portfolio = () => {
             <div className="flex flex-wrap justify-center gap-4">
               <a 
                 href="/upload.html" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
               >
-                📷 Upload Profile & Resume
+                📷 Upload Profile & CV
               </a>
               <a 
                 href="/projects-upload.html" 
-                className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
               >
                 🖼️ Upload Project Images
               </a>
               <a 
                 href="/clean.html" 
-                className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors"
+                className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
               >
                 🗑️ Clean Database
               </a>
