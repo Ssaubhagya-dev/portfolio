@@ -123,7 +123,7 @@ const Portfolio = () => {
                     </p>
                   </div>
                   <div>
-                    <h3 className="font-semibold text-slate-800 mb-2">Specializations</h3>
+                    <h3 className="font-semibold text-slate-800 mb-2">Specialisations</h3>
                     <div className="flex flex-wrap gap-2">
                       {(profile?.specializations || ['CAD Design', 'GD&T', 'DFM', 'ISO Standards']).map((spec, index) => (
                         <span key={index} className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
