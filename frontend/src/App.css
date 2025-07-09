@@ -9,12 +9,12 @@
   background-attachment: fixed;
 }
 
-.workspace-image {
+.profile-image-section {
   position: relative;
   overflow: hidden;
 }
 
-.workspace-image::before {
+.profile-image-section::before {
   content: '';
   position: absolute;
   top: 0;
@@ -23,14 +23,18 @@
   bottom: 0;
   background: linear-gradient(45deg, rgba(59, 130, 246, 0.1) 0%, rgba(30, 58, 138, 0.1) 100%);
   z-index: 1;
+  pointer-events: none;
 }
 
-.workspace-image img {
+.profile-image-section img {
   transition: transform 0.3s ease;
+  max-height: 500px;
+  width: 100%;
+  object-fit: cover;
 }
 
-.workspace-image:hover img {
-  transform: scale(1.05);
+.profile-image-section:hover img {
+  transform: scale(1.02);
 }
 
 /* Smooth scrolling */
