@@ -1212,7 +1212,6 @@ const Portfolio = () => {
         {activeSection === 'skills' && <SkillsSection />}
         {activeSection === 'code' && <CodeSnippetsSection />}
         {activeSection === 'contact' && <ContactSection />}
-        {activeSection === 'admin' && <AdminPanel />}
       </div>
     </div>
   );
