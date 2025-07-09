@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload - Design Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .upload-section {
+            padding: 40px;
+        }
+        
+        .upload-card {
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-card:hover {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .upload-card.success {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+        
+        .upload-card h3 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .upload-card p {
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .upload-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .upload-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .status.success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .status.error {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+        
+        .status.loading {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .preview {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .back-link {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .back-link a {
+            color: #3b82f6;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+        
+        .icon {
+            font-size: 1.2rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinning {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📷 File Upload Center</h1>
+            <p>Upload your profile photo, resume, and project images easily</p>
+        </div>
+        
+        <div class="upload-section">
+            <!-- Profile Photo Upload -->
+            <div class="upload-card" id="profile-card">
+                <h3>👤 Profile Photo</h3>
+                <p>Upload your professional headshot (JPG, PNG, etc.)</p>
+                <input type="file" id="profile-input" class="file-input" accept="image/*">
+                <button class="upload-btn" onclick="document.getElementById('profile-input').click()">
+                    <span class="icon">📸</span>
+                    Choose Profile Photo
+                </button>
+                <div class="status" id="profile-status"></div>
+                <div class="preview" id="profile-preview"></div>
+            </div>
+            
+            <!-- Resume Upload -->
+            <div class="upload-card" id="resume-card">
+                <h3>📄 Resume (PDF)</h3>
+                <p>Upload your resume in PDF format</p>
+                <input type="file" id="resume-input" class="file-input" accept=".pdf">
+                <button class="upload-btn" onclick="document.getElementById('resume-input').click()">
+                    <span class="icon">📋</span>
+                    Choose Resume PDF
+                </button>
+                <div class="status" id="resume-status"></div>
+            </div>
+            
+            <!-- Project Images Upload -->
+            <div class="upload-card" id="project-card">
+                <h3>🛠️ Project Images</h3>
+                <p>Upload images for your projects (will be added to the most recent project)</p>
+                <input type="file" id="project-input" class="file-input" accept="image/*" multiple>
+                <button class="upload-btn" onclick="document.getElementById('project-input').click()">
+                    <span class="icon">🖼️</span>
+                    Choose Project Images
+                </button>
+                <div class="status" id="project-status"></div>
+                <div class="preview" id="project-preview"></div>
+            </div>
+            
+            <div class="back-link">
+                <a href="/">← Back to Portfolio</a> | 
+                <a href="/#admin">Go to Admin Panel</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api';
+        
+        // Get projects for image upload
+        let projects = [];
+        
+        async function loadProjects() {
+            try {
+                const response = await fetch(`${API_BASE}/projects`);
+                projects = await response.json();
+            } catch (error) {
+                console.error('Failed to load projects:', error);
+            }
+        }
+        
+        loadProjects();
+        
+        function showStatus(elementId, message, type) {
+            const statusEl = document.getElementById(elementId);
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+        }
+        
+        function hideStatus(elementId) {
+            const statusEl = document.getElementById(elementId);
+            statusEl.style.display = 'none';
+        }
+        
+        async function uploadFile(file, endpoint, statusId, cardId) {
+            const formData = new FormData();
+            formData.append('file', file);
+            
+            showStatus(statusId, '⏳ Uploading...', 'loading');
+            
+            try {
+                const response = await fetch(endpoint, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (response.ok) {
+                    const result = await response.json();
+                    showStatus(statusId, '✅ Upload successful!', 'success');
+                    document.getElementById(cardId).classList.add('success');
+                    
+                    // Refresh page after 2 seconds to show changes
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 2000);
+                    
+                    return result;
+                } else {
+                    const error = await response.json();
+                    showStatus(statusId, `❌ Upload failed: ${error.detail || 'Unknown error'}`, 'error');
+                }
+            } catch (error) {
+                showStatus(statusId, `❌ Upload failed: ${error.message}`, 'error');
+            }
+        }
+        
+        // Profile Photo Upload
+        document.getElementById('profile-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Show preview
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-preview').innerHTML = 
+                        `<img src="${e.target.result}" alt="Profile Preview">`;
+                };
+                reader.readAsDataURL(file);
+                
+                // Upload
+                uploadFile(file, `${API_BASE}/profile/photo`, 'profile-status', 'profile-card');
+            }
+        });
+        
+        // Resume Upload
+        document.getElementById('resume-input').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                uploadFile(file, `${API_BASE}/profile/resume`, 'resume-status', 'resume-card');
+            }
+        });
+        
+        // Project Images Upload
+        document.getElementById('project-input').addEventListener('change', function(e) {
+            const files = Array.from(e.target.files);
+            if (files.length > 0) {
+                if (projects.length === 0) {
+                    showStatus('project-status', '❌ No projects found. Create a project first in the admin panel.', 'error');
+                    return;
+                }
+                
+                const latestProject = projects[0]; // Most recent project
+                showStatus('project-status', `⏳ Uploading ${files.length} image(s) to "${latestProject.title}"...`, 'loading');
+                
+                let uploadedCount = 0;
+                let failedCount = 0;
+                
+                files.forEach(async (file, index) => {
+                    try {
+                        const formData = new FormData();
+                        formData.append('file', file);
+                        
+                        const response = await fetch(`${API_BASE}/projects/${latestProject.id}/images`, {
+                            method: 'POST',
+                            body: formData
+                        });
+                        
+                        if (response.ok) {
+                            uploadedCount++;
+                        } else {
+                            failedCount++;
+                        }
+                        
+                        // Update status when all uploads are done
+                        if (uploadedCount + failedCount === files.length) {
+                            if (failedCount === 0) {
+                                showStatus('project-status', `✅ Successfully uploaded ${uploadedCount} image(s)!`, 'success');
+                                document.getElementById('project-card').classList.add('success');
+                            } else {
+                                showStatus('project-status', `⚠️ Uploaded ${uploadedCount}, failed ${failedCount}`, 'error');
+                            }
+                            
+                            // Refresh after 2 seconds
+                            setTimeout(() => {
+                                window.location.reload();
+                            }, 2000);
+                        }
+                    } catch (error) {
+                        failedCount++;
+                        if (uploadedCount + failedCount === files.length) {
+                            showStatus('project-status', `❌ Upload failed: ${error.message}`, 'error');
+                        }
+                    }
+                });
+            }
+        });
+        
+        // Auto-hide status messages after 5 seconds
+        function autoHideStatus() {
+            document.querySelectorAll('.status').forEach(el => {
+                if (el.style.display === 'block' && !el.classList.contains('loading')) {
+                    setTimeout(() => {
+                        el.style.display = 'none';
+                    }, 5000);
+                }
+            });
+        }
+        
+        setInterval(autoHideStatus, 1000);
+    </script>
+</body>
+</html>
