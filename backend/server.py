@@ -93,6 +93,30 @@ class ProfileCreate(BaseModel):
     email: str
     linkedin: str
 
+class CodeSnippet(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: str
+    code: str
+    language: str = "python"
+    project_context: Optional[str] = None
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class CodeSnippetCreate(BaseModel):
+    title: str
+    description: str
+    code: str
+    language: str = "python"
+    project_context: Optional[str] = None
+
+class CodeSnippetUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    code: Optional[str] = None
+    language: Optional[str] = None
+    project_context: Optional[str] = None
+
 class Skill(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     category: str
