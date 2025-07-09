@@ -260,7 +260,7 @@ const Portfolio = () => {
                           {project.files.map((file, index) => (
                             <a
                               key={index}
-                              href={`${BACKEND_URL}${file}`}
+                              href={`${BACKEND_URL}/api${file}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm hover:bg-blue-200 transition-colors"
