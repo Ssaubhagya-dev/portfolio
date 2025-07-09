@@ -166,57 +166,135 @@ const Portfolio = () => {
     <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
         <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Projects</h2>
-        {projects.length === 0 ? (
-          <div className="text-center py-12">
-            <div className="text-6xl text-blue-400 mb-4">🛠️</div>
-            <p className="text-xl text-slate-600 mb-4">No projects yet</p>
-            <p className="text-slate-500">Use the admin panel to add your first project</p>
-          </div>
-        ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map(project => (
-              <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                {project.images?.length > 0 && (
-                  <img 
-                    src={`${BACKEND_URL}${project.images[0]}`} 
-                    alt={project.title}
-                    className="w-full h-48 object-cover"
-                  />
-                )}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
-                  <p className="text-blue-600 font-semibold mb-2">{project.role}</p>
-                  <p className="text-slate-600 mb-4">{project.summary}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tools_used?.map((tool, index) => (
-                      <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm">
-                        {tool}
-                      </span>
-                    ))}
+        
+        {/* Completed Projects */}
+        <div className="max-w-6xl mx-auto mb-16">
+          <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">Completed Projects</h3>
+          {projects.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-4xl text-green-500 mb-4">✅</div>
+              <p className="text-lg text-slate-600 mb-2">No completed projects yet</p>
+              <p className="text-slate-500">Use the admin panel to add your finished projects</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {projects.map(project => (
+                <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-green-500">
+                  {project.images?.length > 0 && (
+                    <img 
+                      src={`${BACKEND_URL}${project.images[0]}`} 
+                      alt={project.title}
+                      className="w-full h-48 object-cover"
+                    />
+                  )}
+                  <div className="p-6">
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold">COMPLETED</span>
+                    </div>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
+                    <p className="text-blue-600 font-semibold mb-2">{project.role}</p>
+                    <p className="text-slate-600 mb-4">{project.summary}</p>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.tools_used?.map((tool, index) => (
+                        <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm">
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                    {project.files?.length > 0 && (
+                      <div className="mt-4">
+                        <p className="text-sm text-slate-500 mb-2">Project Files:</p>
+                        <div className="flex flex-wrap gap-2">
+                          {project.files.map((file, index) => (
+                            <a
+                              key={index}
+                              href={`${BACKEND_URL}${file}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm hover:bg-blue-200 transition-colors"
+                            >
+                              📄 File {index + 1}
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  {project.files?.length > 0 && (
-                    <div className="mt-4">
-                      <p className="text-sm text-slate-500 mb-2">Project Files:</p>
-                      <div className="flex flex-wrap gap-2">
-                        {project.files.map((file, index) => (
-                          <a
-                            key={index}
-                            href={`${BACKEND_URL}${file}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm hover:bg-blue-200 transition-colors"
-                          >
-                            📄 File {index + 1}
-                          </a>
-                        ))}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Future/Ongoing Projects */}
+        <div className="max-w-6xl mx-auto">
+          <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">Future & Ongoing Projects</h3>
+          {futureProjects.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-4xl text-blue-500 mb-4">🚀</div>
+              <p className="text-lg text-slate-600 mb-2">No future projects yet</p>
+              <p className="text-slate-500">Use the admin panel to add projects you're planning or working on</p>
+            </div>
+          ) : (
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {futureProjects.map(project => (
+                <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-blue-500">
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                        project.status === 'Planning' ? 'bg-yellow-100 text-yellow-800' :
+                        project.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                        project.status === 'Testing' ? 'bg-purple-100 text-purple-800' :
+                        'bg-green-100 text-green-800'
+                      }`}>
+                        {project.status.toUpperCase()}
+                      </span>
+                      <div className="text-sm text-slate-500">
+                        {project.progress_percentage}% Complete
                       </div>
                     </div>
-                  )}
+                    
+                    <div className="w-full bg-gray-200 rounded-full h-2 mb-4">
+                      <div 
+                        className="bg-blue-600 h-2 rounded-full transition-all duration-300" 
+                        style={{width: `${project.progress_percentage}%`}}
+                      ></div>
+                    </div>
+
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
+                    <p className="text-slate-600 mb-4">{project.description}</p>
+                    
+                    <div className="mb-4">
+                      <h4 className="font-semibold text-slate-800 mb-2">Goals:</h4>
+                      <p className="text-slate-600 text-sm">{project.goals}</p>
+                    </div>
+
+                    {project.challenges && (
+                      <div className="mb-4">
+                        <h4 className="font-semibold text-slate-800 mb-2">Challenges:</h4>
+                        <p className="text-slate-600 text-sm">{project.challenges}</p>
+                      </div>
+                    )}
+
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.technologies?.map((tech, index) => (
+                        <span key={index} className="bg-blue-100 text-blue-700 px-2 py-1 rounded text-sm">
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+
+                    {project.expected_completion && (
+                      <div className="text-sm text-slate-500">
+                        Expected completion: {project.expected_completion}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        )}
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
