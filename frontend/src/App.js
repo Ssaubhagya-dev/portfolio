@@ -483,7 +483,7 @@ const Portfolio = () => {
               <h3 className="text-2xl font-bold mb-4">Download Resume</h3>
               {profile?.resume ? (
                 <a 
-                  href={`${BACKEND_URL}${profile.resume}`} 
+                  href={`${BACKEND_URL}/api${profile.resume}`} 
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
