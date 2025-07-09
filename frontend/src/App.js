@@ -483,7 +483,7 @@ const Portfolio = () => {
                   📄 Download PDF CV
                 </a>
               ) : (
-                <p className="text-gray-400">Resume will be available soon</p>
+                <p className="text-gray-400">CV will be available soon</p>
               )}
             </div>
           </div>
