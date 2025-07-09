@@ -305,61 +305,6 @@
             }
         });
         
-        // Project Images Upload
-        document.getElementById('project-input').addEventListener('change', function(e) {
-            const files = Array.from(e.target.files);
-            if (files.length > 0) {
-                if (projects.length === 0) {
-                    showStatus('project-status', '❌ No projects found. Create a project first in the admin panel.', 'error');
-                    return;
-                }
-                
-                const latestProject = projects[0]; // Most recent project
-                showStatus('project-status', `⏳ Uploading ${files.length} image(s) to "${latestProject.title}"...`, 'loading');
-                
-                let uploadedCount = 0;
-                let failedCount = 0;
-                
-                files.forEach(async (file, index) => {
-                    try {
-                        const formData = new FormData();
-                        formData.append('file', file);
-                        
-                        const response = await fetch(`${API_BASE}/projects/${latestProject.id}/images`, {
-                            method: 'POST',
-                            body: formData
-                        });
-                        
-                        if (response.ok) {
-                            uploadedCount++;
-                        } else {
-                            failedCount++;
-                        }
-                        
-                        // Update status when all uploads are done
-                        if (uploadedCount + failedCount === files.length) {
-                            if (failedCount === 0) {
-                                showStatus('project-status', `✅ Successfully uploaded ${uploadedCount} image(s)!`, 'success');
-                                document.getElementById('project-card').classList.add('success');
-                            } else {
-                                showStatus('project-status', `⚠️ Uploaded ${uploadedCount}, failed ${failedCount}`, 'error');
-                            }
-                            
-                            // Refresh after 2 seconds
-                            setTimeout(() => {
-                                window.location.reload();
-                            }, 2000);
-                        }
-                    } catch (error) {
-                        failedCount++;
-                        if (uploadedCount + failedCount === files.length) {
-                            showStatus('project-status', `❌ Upload failed: ${error.message}`, 'error');
-                        }
-                    }
-                });
-            }
-        });
-        
         // Auto-hide status messages after 5 seconds
         function autoHideStatus() {
             document.querySelectorAll('.status').forEach(el => {
