@@ -476,6 +476,16 @@ const Portfolio = () => {
       language: 'python',
       project_context: ''
     });
+    const [futureProjectForm, setFutureProjectForm] = useState({
+      title: '',
+      description: '',
+      status: 'Planning',
+      expected_completion: '',
+      technologies: [],
+      goals: '',
+      challenges: '',
+      progress_percentage: 0
+    });
 
     useEffect(() => {
       if (profile) {
