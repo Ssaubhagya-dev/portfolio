@@ -432,7 +432,7 @@ const Portfolio = () => {
                   <h3 className="text-2xl font-bold text-slate-800 mb-4">Parametric Design Philosophy</h3>
                   <p className="text-slate-600 max-w-4xl mx-auto">
                     "Code-driven CAD allows for precise control over design parameters, enabling rapid iteration and 
-                    optimization. Every dimension, every feature, and every relationship can be mathematically defined 
+                    optimisation. Every dimension, every feature, and every relationship can be mathematically defined 
                     and automatically updated. This approach ensures design consistency, reduces errors, and enables 
                     powerful automation workflows that traditional GUI-based CAD tools cannot match."
                   </p>
