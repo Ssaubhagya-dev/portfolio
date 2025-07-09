@@ -186,16 +186,66 @@ const Portfolio = () => {
                     <img 
                       src={`${BACKEND_URL}${project.images[0]}`} 
                       alt={project.title}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-48 object-cover cursor-pointer"
+                      onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
                     />
                   )}
                   <div className="p-6">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center justify-between gap-2 mb-2">
                       <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold">COMPLETED</span>
+                      <button 
+                        onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+                        className="text-blue-600 hover:text-blue-800 text-sm font-semibold"
+                      >
+                        {expandedProject === project.id ? 'Show Less' : 'Show More'}
+                      </button>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2 cursor-pointer hover:text-blue-600"
+                        onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}>
+                      {project.title}
+                    </h3>
                     <p className="text-blue-600 font-semibold mb-2">{project.role}</p>
                     <p className="text-slate-600 mb-4">{project.summary}</p>
+                    
+                    {expandedProject === project.id && (
+                      <div className="mt-4 p-4 bg-gray-50 rounded-lg">
+                        <div className="mb-4">
+                          <h4 className="font-semibold text-slate-800 mb-2">Description:</h4>
+                          <p className="text-slate-600 text-sm">{project.description}</p>
+                        </div>
+                        <div className="mb-4">
+                          <h4 className="font-semibold text-slate-800 mb-2">Process:</h4>
+                          <p className="text-slate-600 text-sm">{project.process}</p>
+                        </div>
+                        <div className="mb-4">
+                          <h4 className="font-semibold text-slate-800 mb-2">Result:</h4>
+                          <p className="text-slate-600 text-sm">{project.result}</p>
+                        </div>
+                        {project.standards && (
+                          <div className="mb-4">
+                            <h4 className="font-semibold text-slate-800 mb-2">Standards:</h4>
+                            <p className="text-slate-600 text-sm">{project.standards}</p>
+                          </div>
+                        )}
+                        {project.images?.length > 1 && (
+                          <div className="mb-4">
+                            <h4 className="font-semibold text-slate-800 mb-2">All Images:</h4>
+                            <div className="grid grid-cols-2 gap-2">
+                              {project.images.map((image, index) => (
+                                <img 
+                                  key={index}
+                                  src={`${BACKEND_URL}${image}`} 
+                                  alt={`${project.title} - ${index + 1}`}
+                                  className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-75"
+                                  onClick={() => window.open(`${BACKEND_URL}${image}`, '_blank')}
+                                />
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                    
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tools_used?.map((tool, index) => (
                         <span key={index} className="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm">
