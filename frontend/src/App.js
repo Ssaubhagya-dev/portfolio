@@ -808,6 +808,159 @@ const Portfolio = () => {
               </div>
             )}
 
+            {adminSection === 'future-projects' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add Future Project</h3>
+                <form onSubmit={handleFutureProjectSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Project Title</label>
+                      <input
+                        type="text"
+                        value={futureProjectForm.title}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, title: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Automated Assembly Robot"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Status</label>
+                      <select
+                        value={futureProjectForm.status}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, status: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Testing">Testing</option>
+                        <option value="Near Completion">Near Completion</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Expected Completion</label>
+                      <input
+                        type="text"
+                        value={futureProjectForm.expected_completion}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, expected_completion: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Q2 2024, Summer 2024"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Progress Percentage</label>
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={futureProjectForm.progress_percentage}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, progress_percentage: parseInt(e.target.value) || 0})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="0-100"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Description</label>
+                    <textarea
+                      value={futureProjectForm.description}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, description: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Brief overview of what you're building..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Technologies (comma-separated)</label>
+                    <input
+                      type="text"
+                      value={futureProjectForm.technologies.join(', ')}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, technologies: e.target.value.split(', ').filter(s => s.trim())})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="CadQuery, Python, Arduino, Raspberry Pi"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Goals</label>
+                    <textarea
+                      value={futureProjectForm.goals}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, goals: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="What do you aim to achieve with this project?"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Challenges (Optional)</label>
+                    <textarea
+                      value={futureProjectForm.challenges}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, challenges: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="What challenges are you facing or expect to face?"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors"
+                  >
+                    Add Future Project
+                  </button>
+                </form>
+                
+                <div className="mt-12">
+                  <h4 className="text-xl font-bold text-slate-800 mb-4">Existing Future Projects</h4>
+                  {futureProjects.length === 0 ? (
+                    <p className="text-slate-500">No future projects yet. Add your first future project above!</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {futureProjects.map(project => (
+                        <div key={project.id} className="border rounded-lg p-4 bg-gray-50">
+                          <div className="flex justify-between items-start mb-2">
+                            <h5 className="font-semibold text-slate-800">{project.title}</h5>
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                                project.status === 'Planning' ? 'bg-yellow-100 text-yellow-800' :
+                                project.status === 'In Progress' ? 'bg-blue-100 text-blue-800' :
+                                project.status === 'Testing' ? 'bg-purple-100 text-purple-800' :
+                                'bg-green-100 text-green-800'
+                              }`}>
+                                {project.status}
+                              </span>
+                              <button
+                                onClick={async () => {
+                                  if (confirm('Are you sure you want to delete this future project?')) {
+                                    try {
+                                      await axios.delete(`${API}/future-projects/${project.id}`);
+                                      fetchData();
+                                    } catch (error) {
+                                      console.error('Error deleting project:', error);
+                                    }
+                                  }
+                                }}
+                                className="text-red-500 hover:text-red-700 text-sm"
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </div>
+                          <p className="text-slate-600 text-sm mb-2">{project.description}</p>
+                          <div className="flex items-center gap-4 text-sm text-slate-500">
+                            <span>{project.progress_percentage}% Complete</span>
+                            {project.expected_completion && <span>Due: {project.expected_completion}</span>}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {adminSection === 'code' && (
               <div className="bg-white rounded-lg shadow-lg p-8">
                 <h3 className="text-2xl font-bold text-slate-800 mb-6">Add Code Snippet</h3>
