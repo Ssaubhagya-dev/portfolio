@@ -5,7 +5,7 @@
 /* Custom styles for the design portfolio */
 .hero-section {
   background: linear-gradient(135deg, rgba(30, 58, 138, 0.85) 0%, rgba(71, 85, 105, 0.85) 100%),
-              url('https://media.istockphoto.com/id/1413990928/photo/abstract-computer-aided-design-concept-with-python-programming-language-code-computer-data.jpg') center/cover;
+              url('https://images.unsplash.com/photo-1539264374208-58df3521ddd9') center/cover;
   background-attachment: fixed;
 }
 
