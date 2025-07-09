@@ -202,7 +202,7 @@
             <!-- Resume Upload -->
             <div class="upload-card" id="resume-card">
                 <h3>📄 Resume (PDF)</h3>
-                <p>Upload your resume in PDF format</p>
+                <p>Upload your resume in PDF format - you can update this anytime</p>
                 <input type="file" id="resume-input" class="file-input" accept=".pdf">
                 <button class="upload-btn" onclick="document.getElementById('resume-input').click()">
                     <span class="icon">📋</span>
@@ -211,22 +211,10 @@
                 <div class="status" id="resume-status"></div>
             </div>
             
-            <!-- Project Images Upload -->
-            <div class="upload-card" id="project-card">
-                <h3>🛠️ Project Images</h3>
-                <p>Upload images for your projects (will be added to the most recent project)</p>
-                <input type="file" id="project-input" class="file-input" accept="image/*" multiple>
-                <button class="upload-btn" onclick="document.getElementById('project-input').click()">
-                    <span class="icon">🖼️</span>
-                    Choose Project Images
-                </button>
-                <div class="status" id="project-status"></div>
-                <div class="preview" id="project-preview"></div>
-            </div>
-            
             <div class="back-link">
                 <a href="/">← Back to Portfolio</a> | 
-                <a href="/#admin">Go to Admin Panel</a>
+                <a href="/projects-upload.html">Upload Project Images</a> |
+                <a href="/clean.html">Clean Database</a>
             </div>
         </div>
     </div>
