@@ -867,6 +867,7 @@ def create_part_array(rows=3, cols=3, spacing=25):
         {activeSection === 'about' && <AboutSection />}
         {activeSection === 'projects' && <ProjectsSection />}
         {activeSection === 'skills' && <SkillsSection />}
+        {activeSection === 'code' && <CodeSnippetsSection />}
         {activeSection === 'contact' && <ContactSection />}
         {activeSection === 'admin' && <AdminPanel />}
       </div>
