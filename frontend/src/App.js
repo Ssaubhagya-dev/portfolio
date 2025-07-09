@@ -444,6 +444,25 @@ const Portfolio = () => {
       }
     };
 
+    const handleCodeSnippetSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/code-snippets`, codeSnippetForm);
+        alert('Code snippet created successfully!');
+        setCodeSnippetForm({
+          title: '',
+          description: '',
+          code: '',
+          language: 'python',
+          project_context: ''
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating code snippet:', error);
+        alert('Error creating code snippet');
+      }
+    };
+
     const handleFileUpload = async (file, type, projectId = null) => {
       const formData = new FormData();
       formData.append('file', file);
