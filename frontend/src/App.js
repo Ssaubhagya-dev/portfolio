@@ -234,10 +234,10 @@ const Portfolio = () => {
                               {project.images.map((image, index) => (
                                 <img 
                                   key={index}
-                                  src={`${BACKEND_URL}${image}`} 
+                                  src={`${BACKEND_URL}/api${image}`} 
                                   alt={`${project.title} - ${index + 1}`}
                                   className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-75"
-                                  onClick={() => window.open(`${BACKEND_URL}${image}`, '_blank')}
+                                  onClick={() => window.open(`${BACKEND_URL}/api${image}`, '_blank')}
                                 />
                               ))}
                             </div>
