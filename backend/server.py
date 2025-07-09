@@ -93,6 +93,39 @@ class ProfileCreate(BaseModel):
     email: str
     linkedin: str
 
+class FutureProject(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: str
+    status: str  # "Planning", "In Progress", "Testing", "Near Completion"
+    expected_completion: Optional[str] = None
+    technologies: List[str]
+    goals: str
+    challenges: Optional[str] = None
+    progress_percentage: int = 0  # 0-100
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class FutureProjectCreate(BaseModel):
+    title: str
+    description: str
+    status: str
+    expected_completion: Optional[str] = None
+    technologies: List[str]
+    goals: str
+    challenges: Optional[str] = None
+    progress_percentage: int = 0
+
+class FutureProjectUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    status: Optional[str] = None
+    expected_completion: Optional[str] = None
+    technologies: Optional[List[str]] = None
+    goals: Optional[str] = None
+    challenges: Optional[str] = None
+    progress_percentage: Optional[int] = None
+
 class CodeSnippet(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
