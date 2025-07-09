@@ -56,7 +56,8 @@ const Portfolio = () => {
               { id: 'projects', label: 'Projects' },
               { id: 'skills', label: 'Skills' },
               { id: 'code', label: 'Code' },
-              { id: 'contact', label: 'Contact' }
+              { id: 'contact', label: 'Contact' },
+              { id: 'admin', label: 'Admin' }
             ].map(item => (
               <button
                 key={item.id}
