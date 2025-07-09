@@ -614,6 +614,7 @@ const Portfolio = () => {
               {[
                 { id: 'profile', label: 'Profile Management' },
                 { id: 'projects', label: 'Project Management' },
+                { id: 'future-projects', label: 'Future Projects' },
                 { id: 'code', label: 'Code Snippets' },
                 { id: 'files', label: 'File Management' }
               ].map(item => (
