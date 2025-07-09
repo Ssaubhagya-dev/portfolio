@@ -176,7 +176,7 @@ class DesignPortfolioAPITest(unittest.TestCase):
         self.created_resources["skills"].remove(skill_id)
         print("✅ Skill deletion test passed")
 
-    @unittest.skip("File upload functionality has issues with directory creation")
+    # File upload test enabled after fixing directory creation issue
     def test_05_file_uploads(self):
         """Test file upload functionality"""
         # Create a project for file uploads
