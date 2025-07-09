@@ -288,6 +288,46 @@ async def upload_project_file(project_id: str, file: UploadFile = File(...)):
     
     return {"file_url": file_url}
 
+# Code snippets routes
+@api_router.post("/code-snippets", response_model=CodeSnippet)
+async def create_code_snippet(snippet: CodeSnippetCreate):
+    snippet_dict = snippet.dict()
+    snippet_obj = CodeSnippet(**snippet_dict)
+    await db.code_snippets.insert_one(snippet_obj.dict())
+    return snippet_obj
+
+@api_router.get("/code-snippets", response_model=List[CodeSnippet])
+async def get_code_snippets():
+    snippets = await db.code_snippets.find().sort("created_at", -1).to_list(100)
+    return [CodeSnippet(**snippet) for snippet in snippets]
+
+@api_router.get("/code-snippets/{snippet_id}", response_model=CodeSnippet)
+async def get_code_snippet(snippet_id: str):
+    snippet = await db.code_snippets.find_one({"id": snippet_id})
+    if not snippet:
+        raise HTTPException(status_code=404, detail="Code snippet not found")
+    return CodeSnippet(**snippet)
+
+@api_router.put("/code-snippets/{snippet_id}", response_model=CodeSnippet)
+async def update_code_snippet(snippet_id: str, snippet: CodeSnippetUpdate):
+    existing_snippet = await db.code_snippets.find_one({"id": snippet_id})
+    if not existing_snippet:
+        raise HTTPException(status_code=404, detail="Code snippet not found")
+    
+    update_dict = {k: v for k, v in snippet.dict().items() if v is not None}
+    update_dict['updated_at'] = datetime.utcnow()
+    
+    await db.code_snippets.update_one({"id": snippet_id}, {"$set": update_dict})
+    updated_snippet = await db.code_snippets.find_one({"id": snippet_id})
+    return CodeSnippet(**updated_snippet)
+
+@api_router.delete("/code-snippets/{snippet_id}")
+async def delete_code_snippet(snippet_id: str):
+    result = await db.code_snippets.delete_one({"id": snippet_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="Code snippet not found")
+    return {"message": "Code snippet deleted"}
+
 # Skills routes
 @api_router.post("/skills", response_model=Skill)
 async def create_skill(skill: SkillCreate):
