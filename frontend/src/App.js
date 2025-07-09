@@ -516,6 +516,660 @@ const Portfolio = () => {
     </section>
   );
 
+  const AdminPanel = () => {
+    const [adminSection, setAdminSection] = useState('profile');
+    const [profileForm, setProfileForm] = useState({
+      name: '',
+      tagline: '',
+      bio: '',
+      education: '',
+      specializations: [],
+      email: '',
+      linkedin: ''
+    });
+    const [projectForm, setProjectForm] = useState({
+      title: '',
+      description: '',
+      role: '',
+      tools_used: [],
+      summary: '',
+      process: '',
+      result: '',
+      standards: ''
+    });
+    const [futureProjectForm, setFutureProjectForm] = useState({
+      title: '',
+      description: '',
+      status: 'Planning',
+      expected_completion: '',
+      technologies: [],
+      goals: '',
+      challenges: '',
+      progress_percentage: 0
+    });
+    const [codeSnippetForm, setCodeSnippetForm] = useState({
+      title: '',
+      description: '',
+      code: '',
+      language: 'python',
+      project_context: ''
+    });
+    const [skillForm, setSkillForm] = useState({
+      category: '',
+      name: '',
+      proficiency: 'Intermediate'
+    });
+
+    useEffect(() => {
+      if (profile) {
+        setProfileForm({
+          name: profile.name || '',
+          tagline: profile.tagline || '',
+          bio: profile.bio || '',
+          education: profile.education || '',
+          specializations: profile.specializations || [],
+          email: profile.email || '',
+          linkedin: profile.linkedin || ''
+        });
+      }
+    }, [profile]);
+
+    const handleProfileSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.put(`${API}/profile`, profileForm);
+        alert('Profile updated successfully!');
+        fetchData();
+      } catch (error) {
+        console.error('Error updating profile:', error);
+        alert('Error updating profile');
+      }
+    };
+
+    const handleProjectSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/projects`, projectForm);
+        alert('Project created successfully!');
+        setProjectForm({
+          title: '',
+          description: '',
+          role: '',
+          tools_used: [],
+          summary: '',
+          process: '',
+          result: '',
+          standards: ''
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating project:', error);
+        alert('Error creating project');
+      }
+    };
+
+    const handleFutureProjectSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/future-projects`, futureProjectForm);
+        alert('Future project created successfully!');
+        setFutureProjectForm({
+          title: '',
+          description: '',
+          status: 'Planning',
+          expected_completion: '',
+          technologies: [],
+          goals: '',
+          challenges: '',
+          progress_percentage: 0
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating future project:', error);
+        alert('Error creating future project');
+      }
+    };
+
+    const handleCodeSnippetSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/code-snippets`, codeSnippetForm);
+        alert('Code snippet created successfully!');
+        setCodeSnippetForm({
+          title: '',
+          description: '',
+          code: '',
+          language: 'python',
+          project_context: ''
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating code snippet:', error);
+        alert('Error creating code snippet');
+      }
+    };
+
+    const handleSkillSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/skills`, skillForm);
+        alert('Skill added successfully!');
+        setSkillForm({
+          category: '',
+          name: '',
+          proficiency: 'Intermediate'
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating skill:', error);
+        alert('Error creating skill');
+      }
+    };
+
+    return (
+      <section className="py-20 bg-gray-50 min-h-screen">
+        <div className="container mx-auto px-6">
+          <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Content Management</h2>
+          
+          <div className="max-w-6xl mx-auto">
+            <div className="flex flex-wrap mb-8 gap-2">
+              {[
+                { id: 'profile', label: 'Personal Details' },
+                { id: 'projects', label: 'Projects' },
+                { id: 'future-projects', label: 'Future Projects' },
+                { id: 'skills', label: 'Skills' },
+                { id: 'code', label: 'Code Snippets' }
+              ].map(item => (
+                <button
+                  key={item.id}
+                  onClick={() => setAdminSection(item.id)}
+                  className={`px-6 py-3 rounded-lg font-semibold transition-colours ${
+                    adminSection === item.id
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-white text-slate-600 hover:bg-gray-100'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Profile Section */}
+            {adminSection === 'profile' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Personal & Profile Information</h3>
+                <form onSubmit={handleProfileSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Full Name</label>
+                      <input
+                        type="text"
+                        value={profileForm.name}
+                        onChange={(e) => setProfileForm({...profileForm, name: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Your full name"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Email Address</label>
+                      <input
+                        type="email"
+                        value={profileForm.email}
+                        onChange={(e) => setProfileForm({...profileForm, email: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="your.email@example.com"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Professional Tagline (Home Page)</label>
+                    <input
+                      type="text"
+                      value={profileForm.tagline}
+                      onChange={(e) => setProfileForm({...profileForm, tagline: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="I design precise, standards-compliant mechanical systems using CAD/CAM tools."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Professional Bio (About Section)</label>
+                    <textarea
+                      value={profileForm.bio}
+                      onChange={(e) => setProfileForm({...profileForm, bio: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="4"
+                      placeholder="Tell us about your background, experience, and passion for design..."
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Education</label>
+                    <input
+                      type="text"
+                      value={profileForm.education}
+                      onChange={(e) => setProfileForm({...profileForm, education: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="Bachelor of Engineering in Mechanical Engineering"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">LinkedIn Profile URL</label>
+                    <input
+                      type="url"
+                      value={profileForm.linkedin}
+                      onChange={(e) => setProfileForm({...profileForm, linkedin: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="https://linkedin.com/in/your-profile"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Specialisations (comma-separated)</label>
+                    <input
+                      type="text"
+                      value={profileForm.specializations.join(', ')}
+                      onChange={(e) => setProfileForm({...profileForm, specializations: e.target.value.split(', ').filter(s => s.trim())})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="CAD Design, GD&T, DFM, ISO Standards"
+                    />
+                  </div>
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <p className="text-blue-800 text-sm">
+                      📸 <strong>Profile Photo & CV:</strong> Use the <a href="/upload.html" className="underline">Upload Page</a> to add your profile photo and CV.
+                    </p>
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Update Profile Information
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* Projects Section */}
+            {adminSection === 'projects' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add New Completed Project</h3>
+                <form onSubmit={handleProjectSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Project Title</label>
+                      <input
+                        type="text"
+                        value={projectForm.title}
+                        onChange={(e) => setProjectForm({...projectForm, title: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Parametric Bearing Housing"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Your Role</label>
+                      <input
+                        type="text"
+                        value={projectForm.role}
+                        onChange={(e) => setProjectForm({...projectForm, role: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="Lead Design Engineer"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Tools Used (comma-separated)</label>
+                    <input
+                      type="text"
+                      value={projectForm.tools_used.join(', ')}
+                      onChange={(e) => setProjectForm({...projectForm, tools_used: e.target.value.split(', ').filter(s => s.trim())})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="CadQuery, Python, SolidWorks"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Summary</label>
+                    <textarea
+                      value={projectForm.summary}
+                      onChange={(e) => setProjectForm({...projectForm, summary: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Brief overview of the project and its objectives..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Design Process</label>
+                    <textarea
+                      value={projectForm.process}
+                      onChange={(e) => setProjectForm({...projectForm, process: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Describe your design process and methodology..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Result</label>
+                    <textarea
+                      value={projectForm.result}
+                      onChange={(e) => setProjectForm({...projectForm, result: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="What was achieved and the impact of the project..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Standards Followed (Optional)</label>
+                    <input
+                      type="text"
+                      value={projectForm.standards}
+                      onChange={(e) => setProjectForm({...projectForm, standards: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="ISO 2768, DIN EN, ASME Y14.5"
+                    />
+                  </div>
+                  <div className="bg-green-50 p-4 rounded-lg">
+                    <p className="text-green-800 text-sm">
+                      🖼️ <strong>Project Images:</strong> After creating this project, use the <a href="/projects-upload.html" className="underline">Project Images Upload</a> to add images.
+                    </p>
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Create Project
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* Future Projects Section */}
+            {adminSection === 'future-projects' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add Future/Ongoing Project</h3>
+                <form onSubmit={handleFutureProjectSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Project Title</label>
+                      <input
+                        type="text"
+                        value={futureProjectForm.title}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, title: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Automated Assembly Robot"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Current Status</label>
+                      <select
+                        value={futureProjectForm.status}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, status: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="Planning">Planning</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Testing">Testing</option>
+                        <option value="Near Completion">Near Completion</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Expected Completion</label>
+                      <input
+                        type="text"
+                        value={futureProjectForm.expected_completion}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, expected_completion: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Q2 2024, Summer 2024"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Progress Percentage</label>
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        value={futureProjectForm.progress_percentage}
+                        onChange={(e) => setFutureProjectForm({...futureProjectForm, progress_percentage: parseInt(e.target.value) || 0})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="0-100"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Description</label>
+                    <textarea
+                      value={futureProjectForm.description}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, description: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Brief overview of what you're building..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Technologies/Tools (comma-separated)</label>
+                    <input
+                      type="text"
+                      value={futureProjectForm.technologies.join(', ')}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, technologies: e.target.value.split(', ').filter(s => s.trim())})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="CadQuery, Python, Arduino, Raspberry Pi"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Goals</label>
+                    <textarea
+                      value={futureProjectForm.goals}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, goals: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="What do you aim to achieve with this project?"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Challenges (Optional)</label>
+                    <textarea
+                      value={futureProjectForm.challenges}
+                      onChange={(e) => setFutureProjectForm({...futureProjectForm, challenges: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="What challenges are you facing or expect to face?"
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Add Future Project
+                  </button>
+                </form>
+              </div>
+            )}
+
+            {/* Skills Section */}
+            {adminSection === 'skills' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Manage Skills</h3>
+                <form onSubmit={handleSkillSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-3 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Category</label>
+                      <select
+                        value={skillForm.category}
+                        onChange={(e) => setSkillForm({...skillForm, category: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        required
+                      >
+                        <option value="">Select Category</option>
+                        <option value="CAD Software">CAD Software</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Standards">Standards</option>
+                        <option value="Analysis">Analysis</option>
+                        <option value="Manufacturing">Manufacturing</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Skill Name</label>
+                      <input
+                        type="text"
+                        value={skillForm.name}
+                        onChange={(e) => setSkillForm({...skillForm, name: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., CadQuery, Python, GD&T"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Proficiency</label>
+                      <select
+                        value={skillForm.proficiency}
+                        onChange={(e) => setSkillForm({...skillForm, proficiency: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="Beginner">Beginner</option>
+                        <option value="Intermediate">Intermediate</option>
+                        <option value="Advanced">Advanced</option>
+                        <option value="Expert">Expert</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
+                  >
+                    Add Skill
+                  </button>
+                </form>
+
+                <div className="mt-8">
+                  <h4 className="text-xl font-bold text-slate-800 mb-4">Current Skills</h4>
+                  {skills.length === 0 ? (
+                    <p className="text-slate-500">No skills added yet. Add your first skill above!</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {Object.entries(skills.reduce((acc, skill) => {
+                        if (!acc[skill.category]) acc[skill.category] = [];
+                        acc[skill.category].push(skill);
+                        return acc;
+                      }, {})).map(([category, categorySkills]) => (
+                        <div key={category} className="border rounded-lg p-4 bg-gray-50">
+                          <h5 className="font-semibold text-slate-800 mb-2">{category}</h5>
+                          <div className="flex flex-wrap gap-2">
+                            {categorySkills.map(skill => (
+                              <div key={skill.id} className="flex items-center gap-2 bg-white px-3 py-1 rounded border">
+                                <span className="text-sm">{skill.name}</span>
+                                <span className="text-xs text-blue-600">({skill.proficiency})</span>
+                                <button
+                                  onClick={async () => {
+                                    if (confirm('Are you sure you want to delete this skill?')) {
+                                      try {
+                                        await axios.delete(`${API}/skills/${skill.id}`);
+                                        fetchData();
+                                      } catch (error) {
+                                        console.error('Error deleting skill:', error);
+                                      }
+                                    }
+                                  }}
+                                  className="text-red-500 hover:text-red-700 text-xs"
+                                >
+                                  ×
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Code Snippets Section */}
+            {adminSection === 'code' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add Code Snippet</h3>
+                <form onSubmit={handleCodeSnippetSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Snippet Title</label>
+                      <input
+                        type="text"
+                        value={codeSnippetForm.title}
+                        onChange={(e) => setCodeSnippetForm({...codeSnippetForm, title: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        placeholder="e.g., Parametric Bracket Design"
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-slate-700 font-semibold mb-2">Programming Language</label>
+                      <select
+                        value={codeSnippetForm.language}
+                        onChange={(e) => setCodeSnippetForm({...codeSnippetForm, language: e.target.value})}
+                        className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      >
+                        <option value="python">Python</option>
+                        <option value="javascript">JavaScript</option>
+                        <option value="cpp">C++</option>
+                        <option value="other">Other</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Description</label>
+                    <textarea
+                      value={codeSnippetForm.description}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, description: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="3"
+                      placeholder="Explain what this code does and how it's used..."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Context (Optional)</label>
+                    <input
+                      type="text"
+                      value={codeSnippetForm.project_context}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, project_context: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Used in Project XYZ for automated part generation"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Code</label>
+                    <textarea
+                      value={codeSnippetForm.code}
+                      onChange={(e) => setCodeSnippetForm({...codeSnippetForm, code: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+                      rows="15"
+                      placeholder="Paste your code here..."
+                      required
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Add Code Snippet
+                  </button>
+                </form>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  };
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-100">
