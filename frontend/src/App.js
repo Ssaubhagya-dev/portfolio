@@ -8,7 +8,7 @@ const API = `${BACKEND_URL}/api`;
 const Portfolio = () => {
   const [profile, setProfile] = useState(null);
   const [projects, setProjects] = useState([]);
-  const [skills, setSkills] = useState([]);
+  const [codeSnippets, setCodeSnippets] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
 
