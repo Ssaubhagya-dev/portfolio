@@ -113,21 +113,6 @@ const Portfolio = () => {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
               <div className="bg-white rounded-lg shadow-lg p-8">
-                <div className="mb-6">
-                  {profile?.photo ? (
-                    <img 
-                      src={`${BACKEND_URL}/api${profile.photo}`} 
-                      alt="Profile" 
-                      className="w-32 h-32 rounded-full mx-auto mb-4 object-cover"
-                    />
-                  ) : (
-                    <div className="w-32 h-32 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <div className="text-white text-4xl font-bold">
-                        {profile?.name?.split(' ').map(n => n[0]).join('') || 'DE'}
-                      </div>
-                    </div>
-                  )}
-                </div>
                 <p className="text-slate-600 mb-6">
                   {profile?.bio || 'Passionate design engineer with expertise in CAD/CAM systems, parametric modeling, and standards-compliant design. Experienced in creating precise mechanical systems that meet industry standards.'}
                 </p>
@@ -151,12 +136,20 @@ const Portfolio = () => {
                 </div>
               </div>
             </div>
-            <div className="workspace-image">
-              <img 
-                src="https://images.unsplash.com/photo-1657972170499-3376d9eb8f65" 
-                alt="Programming Workspace" 
-                className="rounded-lg shadow-lg"
-              />
+            <div className="profile-image-section">
+              {profile?.photo ? (
+                <img 
+                  src={`${BACKEND_URL}/api${profile.photo}`} 
+                  alt="Profile" 
+                  className="w-full h-auto rounded-lg shadow-lg object-cover"
+                />
+              ) : (
+                <div className="w-full h-80 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg shadow-lg flex items-center justify-center">
+                  <div className="text-white text-6xl font-bold">
+                    {profile?.name?.split(' ').map(n => n[0]).join('') || 'DE'}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
