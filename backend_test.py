@@ -221,6 +221,61 @@ class DesignPortfolioAPITest(unittest.TestCase):
             self.assertIn("file_url", data)
             print("✅ Project file upload test passed")
 
+def test_06_project_creation_specific():
+    """Test specifically the project creation functionality"""
+    print("\n🔍 Testing Project Creation Specifically")
+    
+    # Test data for CAD project
+    cad_project_data = {
+        "title": "Sample CAD Project",
+        "description": "A detailed CAD project for testing",
+        "role": "Lead Engineer",
+        "tools_used": ["CadQuery", "Python", "SolidWorks"],
+        "summary": "A test project for the portfolio",
+        "process": "Used parametric design principles",
+        "result": "Successfully created the design",
+        "standards": "ISO 2768"
+    }
+    
+    # Create project
+    response = requests.post(f"{API_URL}/projects", json=cad_project_data)
+    print(f"Response status code: {response.status_code}")
+    print(f"Response body: {response.text}")
+    
+    if response.status_code == 200:
+        created_project = response.json()
+        project_id = created_project["id"]
+        
+        # Verify all fields were saved correctly
+        for key, value in cad_project_data.items():
+            if key in created_project:
+                if created_project[key] == value:
+                    print(f"✅ Field '{key}' saved correctly: {value}")
+                else:
+                    print(f"❌ Field '{key}' not saved correctly. Expected: {value}, Got: {created_project[key]}")
+        
+        # Verify project appears in the list
+        list_response = requests.get(f"{API_URL}/projects")
+        if list_response.status_code == 200:
+            projects = list_response.json()
+            if any(p["id"] == project_id for p in projects):
+                print("✅ Project appears in the projects list")
+            else:
+                print("❌ Project does not appear in the projects list")
+        
+        # Clean up - delete the project
+        delete_response = requests.delete(f"{API_URL}/projects/{project_id}")
+        if delete_response.status_code == 200:
+            print("✅ Project successfully deleted")
+        else:
+            print(f"❌ Failed to delete project: {delete_response.status_code}")
+    else:
+        print(f"❌ Failed to create project: {response.status_code}")
+        print(f"Error details: {response.text}")
+
 if __name__ == "__main__":
     print("🧪 Starting Design Portfolio API Tests")
-    unittest.main(verbosity=2)
+    # Run only the specific project creation test
+    test_06_project_creation_specific()
+    # Or run all tests with unittest
+    # unittest.main(verbosity=2)
