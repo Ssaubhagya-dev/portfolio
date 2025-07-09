@@ -111,7 +111,7 @@ async def save_uploaded_file(file: UploadFile, subfolder: str = ""):
     filename = f"{file_id}.{file_extension}" if file_extension else file_id
     
     file_path = UPLOAD_DIR / subfolder / filename
-    file_path.parent.mkdir(exist_ok=True)
+    file_path.parent.mkdir(parents=True, exist_ok=True)
     
     async with aiofiles.open(file_path, 'wb') as f:
         content = await file.read()
