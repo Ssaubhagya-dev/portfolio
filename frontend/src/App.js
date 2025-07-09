@@ -513,6 +513,21 @@ const Portfolio = () => {
     </section>
   );
 
+  const [adminPassword, setAdminPassword] = useState('');
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const ADMIN_PASSWORD = 'admin123'; // Change this to your preferred password
+
+  const handleAdminLogin = (e) => {
+    e.preventDefault();
+    if (adminPassword === ADMIN_PASSWORD) {
+      setIsAdminAuthenticated(true);
+      setAdminPassword('');
+    } else {
+      alert('Incorrect password. Access denied.');
+      setAdminPassword('');
+    }
+  };
+
   const AdminPanel = () => {
     const [adminSection, setAdminSection] = useState('profile');
     const [profileForm, setProfileForm] = useState({
