@@ -354,7 +354,7 @@ const Portfolio = () => {
 
     const defaultSkills = {
       'CAD Software': ['CadQuery', 'SolidWorks', 'Fusion 360', 'Onshape'],
-      'Programming': ['Python', 'Parametric Modeling'],
+      'Programming': ['Python', 'Parametric Modelling'],
       'Standards': ['GD&T', 'ISO 2768', 'DIN EN', 'ASME Y14.5'],
       'Analysis': ['FEA', 'CFD', 'Simulation'],
       'Manufacturing': ['CAM', 'DFM', 'Machining']
