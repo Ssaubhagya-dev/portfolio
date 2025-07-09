@@ -10,6 +10,7 @@ const Portfolio = () => {
   const [projects, setProjects] = useState([]);
   const [skills, setSkills] = useState([]);
   const [codeSnippets, setCodeSnippets] = useState([]);
+  const [futureProjects, setFutureProjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
 
