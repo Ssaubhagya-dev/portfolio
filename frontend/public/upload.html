@@ -222,20 +222,6 @@
     <script>
         const API_BASE = 'https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api';
         
-        // Get projects for image upload
-        let projects = [];
-        
-        async function loadProjects() {
-            try {
-                const response = await fetch(`${API_BASE}/projects`);
-                projects = await response.json();
-            } catch (error) {
-                console.error('Failed to load projects:', error);
-            }
-        }
-        
-        loadProjects();
-        
         function showStatus(elementId, message, type) {
             const statusEl = document.getElementById(elementId);
             statusEl.textContent = message;
