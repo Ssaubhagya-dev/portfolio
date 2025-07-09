@@ -683,28 +683,76 @@ const Portfolio = () => {
         <div className="container mx-auto px-6">
           <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Content Management</h2>
           
-          <div className="max-w-6xl mx-auto">
-            <div className="flex flex-wrap mb-8 gap-2">
-              {[
-                { id: 'profile', label: 'Personal Details' },
-                { id: 'projects', label: 'Projects' },
-                { id: 'future-projects', label: 'Future Projects' },
-                { id: 'skills', label: 'Skills' },
-                { id: 'code', label: 'Code Snippets' }
-              ].map(item => (
-                <button
-                  key={item.id}
-                  onClick={() => setAdminSection(item.id)}
-                  className={`px-6 py-3 rounded-lg font-semibold transition-colours ${
-                    adminSection === item.id
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white text-slate-600 hover:bg-gray-100'
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
+          {!isAdminAuthenticated ? (
+            // Login Form
+            <div className="max-w-md mx-auto">
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <div className="text-center mb-6">
+                  <div className="text-6xl mb-4">🔒</div>
+                  <h3 className="text-2xl font-bold text-slate-800 mb-2">Admin Access Required</h3>
+                  <p className="text-slate-600">Please enter the admin password to continue</p>
+                </div>
+                <form onSubmit={handleAdminLogin} className="space-y-4">
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Password</label>
+                    <input
+                      type="password"
+                      value={adminPassword}
+                      onChange={(e) => setAdminPassword(e.target.value)}
+                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                      placeholder="Enter admin password"
+                      required
+                    />
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Access Admin Panel
+                  </button>
+                </form>
+                <div className="mt-6 p-4 bg-blue-50 rounded-lg">
+                  <p className="text-blue-800 text-sm">
+                    🛡️ <strong>Security Notice:</strong> This admin panel is password-protected to prevent unauthorised access to your portfolio content management.
+                  </p>
+                </div>
+              </div>
             </div>
+          ) : (
+            // Admin Panel Content (only shown after authentication)
+            <div className="max-w-6xl mx-auto">
+              <div className="flex justify-between items-center mb-8">
+                <div className="flex flex-wrap gap-2">
+                  {[
+                    { id: 'profile', label: 'Personal Details' },
+                    { id: 'projects', label: 'Projects' },
+                    { id: 'future-projects', label: 'Future Projects' },
+                    { id: 'skills', label: 'Skills' },
+                    { id: 'code', label: 'Code Snippets' }
+                  ].map(item => (
+                    <button
+                      key={item.id}
+                      onClick={() => setAdminSection(item.id)}
+                      className={`px-6 py-3 rounded-lg font-semibold transition-colours ${
+                        adminSection === item.id
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-white text-slate-600 hover:bg-gray-100'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  onClick={() => {
+                    setIsAdminAuthenticated(false);
+                    setAdminSection('profile');
+                  }}
+                  className="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-semibold transition-colours"
+                >
+                  🚪 Logout
+                </button>
+              </div>
 
             {/* Profile Section */}
             {adminSection === 'profile' && (
