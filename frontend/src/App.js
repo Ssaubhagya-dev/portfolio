@@ -472,7 +472,7 @@ const Portfolio = () => {
               </div>
             </div>
             <div>
-              <h3 className="text-2xl font-bold mb-4">Download Resume</h3>
+              <h3 className="text-2xl font-bold mb-4">Download CV</h3>
               {profile?.resume ? (
                 <a 
                   href={`${BACKEND_URL}/api${profile.resume}`} 
