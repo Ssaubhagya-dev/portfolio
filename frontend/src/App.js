@@ -574,29 +574,6 @@ const Portfolio = () => {
               )}
             </div>
           </div>
-          <div className="mt-12 p-6 bg-slate-700 rounded-lg">
-            <h3 className="text-xl font-bold mb-4">Quick Upload Links</h3>
-            <div className="flex flex-wrap justify-center gap-4">
-              <a 
-                href="/upload.html" 
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
-              >
-                📷 Upload Profile & CV
-              </a>
-              <a 
-                href="/projects-upload.html" 
-                className="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
-              >
-                🖼️ Upload Project Images
-              </a>
-              <a 
-                href="/clean.html" 
-                className="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg font-semibold transition-colours"
-              >
-                🗑️ Clean Database
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
