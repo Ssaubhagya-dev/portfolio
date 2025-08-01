@@ -77,6 +77,9 @@ class DesignPortfolioAPITest(unittest.TestCase):
         for project_id in self.created_resources["projects"]:
             requests.delete(f"{API_URL}/projects/{project_id}")
         
+        for gui_project_id in self.created_resources["gui_projects"]:
+            requests.delete(f"{API_URL}/gui-projects/{gui_project_id}")
+        
         for skill_id in self.created_resources["skills"]:
             requests.delete(f"{API_URL}/skills/{skill_id}")
 
