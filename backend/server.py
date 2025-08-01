@@ -93,6 +93,23 @@ class ProfileCreate(BaseModel):
     email: str
     linkedin: str
 
+class GUIProject(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    description: str
+    images: List[str] = []
+    videos: List[str] = []
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    updated_at: datetime = Field(default_factory=datetime.utcnow)
+
+class GUIProjectCreate(BaseModel):
+    title: str
+    description: str
+
+class GUIProjectUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+
 class FutureProject(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     title: str
