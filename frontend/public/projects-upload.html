@@ -303,7 +303,7 @@
         function displayProjects() {
             const container = document.getElementById('projects-container');
             
-            if (projects.length === 0) {
+            if (projects.length === 0 && guiProjects.length === 0) {
                 container.innerHTML = `
                     <div class="empty-state">
                         <div style="font-size: 3rem; margin-bottom: 20px;">📝</div>
@@ -314,63 +314,117 @@
                 return;
             }
             
-            container.innerHTML = projects.map(project => `
-                <div class="project-section ${project.images && project.images.length > 0 ? 'has-images' : ''}" id="project-${project.id}">
-                    <div class="project-header">
-                        <div class="project-info">
-                            <h3>${project.title}</h3>
-                            <p><strong>Role:</strong> ${project.role}</p>
-                            <p>${project.summary}</p>
-                        </div>
-                        <div class="project-stats">
-                            <div>${project.images ? project.images.length : 0} images</div>
-                            <div style="font-size: 0.8rem;">Created: ${new Date(project.created_at).toLocaleDateString()}</div>
-                        </div>
-                    </div>
-                    
-                    <div class="upload-area" onclick="document.getElementById('input-${project.id}').click()">
-                        <input type="file" id="input-${project.id}" class="file-input" accept="image/*" multiple>
-                        <div style="font-size: 2rem; margin-bottom: 10px;">📸</div>
-                        <p>Click to select images or drag & drop here</p>
-                        <button type="button" class="upload-btn">Choose Images</button>
-                    </div>
-                    
-                    <div class="status" id="status-${project.id}"></div>
-                    
-                    ${project.images && project.images.length > 0 ? `
-                        <div class="image-preview">
-                            ${project.images.map((image, index) => `
-                                <div class="image-item">
-                                    ${index === 0 ? '<div class="main-badge">MAIN</div>' : ''}
-                                    <img src="https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api${image}" alt="Project Image ${index + 1}">
-                                </div>
-                            `).join('')}
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
+            let htmlContent = '';
             
-            // Add event listeners for file inputs
+            // GUI Projects Section
+            if (guiProjects.length > 0) {
+                htmlContent += `
+                    <div style="margin-bottom: 40px;">
+                        <h2 style="color: #1e3a8a; font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; text-align: center;">GUI Modelling Projects</h2>
+                        ${guiProjects.map(project => `
+                            <div class="project-section ${project.images && project.images.length > 0 ? 'has-images' : ''}" id="gui-project-${project.id}">
+                                <div class="project-header">
+                                    <div class="project-info">
+                                        <h3>${project.title}</h3>
+                                        <p><strong>Type:</strong> GUI Modelling</p>
+                                        <p>${project.description.substring(0, 100)}...</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <div>${project.images ? project.images.length : 0} images</div>
+                                        <div>${project.videos ? project.videos.length : 0} videos</div>
+                                        <div style="font-size: 0.8rem;">Created: ${new Date(project.created_at).toLocaleDateString()}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="upload-area" onclick="document.getElementById('gui-input-${project.id}').click()">
+                                    <input type="file" id="gui-input-${project.id}" class="file-input" accept="image/*,video/*" multiple>
+                                    <div style="font-size: 2rem; margin-bottom: 10px;">📸🎥</div>
+                                    <p>Click to select images/videos or drag & drop here</p>
+                                    <button type="button" class="upload-btn">Choose Images & Videos</button>
+                                </div>
+                                
+                                <div class="status" id="gui-status-${project.id}"></div>
+                                
+                                ${project.images && project.images.length > 0 ? `
+                                    <div class="image-preview">
+                                        ${project.images.map((image, index) => `
+                                            <div class="image-item">
+                                                ${index === 0 ? '<div class="main-badge">MAIN</div>' : ''}
+                                                <img src="https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api${image}" alt="GUI Project Image ${index + 1}">
+                                            </div>
+                                        `).join('')}
+                                        ${project.videos ? project.videos.map((video, index) => `
+                                            <div class="image-item">
+                                                <video src="https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api${video}" controls style="width: 100%; height: 120px;"></video>
+                                            </div>
+                                        `).join('') : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            // Code Driven Projects Section
+            if (projects.length > 0) {
+                htmlContent += `
+                    <div>
+                        <h2 style="color: #059669; font-size: 1.5rem; font-weight: bold; margin-bottom: 20px; text-align: center;">Code Driven Projects</h2>
+                        ${projects.map(project => `
+                            <div class="project-section ${project.images && project.images.length > 0 ? 'has-images' : ''}" id="project-${project.id}">
+                                <div class="project-header">
+                                    <div class="project-info">
+                                        <h3>${project.title}</h3>
+                                        <p><strong>Role:</strong> ${project.role}</p>
+                                        <p>${project.summary}</p>
+                                    </div>
+                                    <div class="project-stats">
+                                        <div>${project.images ? project.images.length : 0} images</div>
+                                        <div style="font-size: 0.8rem;">Created: ${new Date(project.created_at).toLocaleDateString()}</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="upload-area" onclick="document.getElementById('input-${project.id}').click()">
+                                    <input type="file" id="input-${project.id}" class="file-input" accept="image/*" multiple>
+                                    <div style="font-size: 2rem; margin-bottom: 10px;">📸</div>
+                                    <p>Click to select images or drag & drop here</p>
+                                    <button type="button" class="upload-btn">Choose Images</button>
+                                </div>
+                                
+                                <div class="status" id="status-${project.id}"></div>
+                                
+                                ${project.images && project.images.length > 0 ? `
+                                    <div class="image-preview">
+                                        ${project.images.map((image, index) => `
+                                            <div class="image-item">
+                                                ${index === 0 ? '<div class="main-badge">MAIN</div>' : ''}
+                                                <img src="https://2d5d84ff-12d9-4598-b5c5-d86a4168ae2b.preview.emergentagent.com/api${image}" alt="Project Image ${index + 1}">
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+            
+            container.innerHTML = htmlContent;
+            
+            // Add event listeners for both types
+            guiProjects.forEach(project => {
+                const input = document.getElementById(`gui-input-${project.id}`);
+                if (input) {
+                    input.addEventListener('change', (e) => handleGUIFileUpload(project.id, e.target.files));
+                }
+            });
+            
             projects.forEach(project => {
                 const input = document.getElementById(`input-${project.id}`);
-                input.addEventListener('change', (e) => handleFileUpload(project.id, e.target.files));
-                
-                // Add drag and drop
-                const uploadArea = input.parentElement;
-                uploadArea.addEventListener('dragover', (e) => {
-                    e.preventDefault();
-                    uploadArea.classList.add('dragover');
-                });
-                
-                uploadArea.addEventListener('dragleave', () => {
-                    uploadArea.classList.remove('dragover');
-                });
-                
-                uploadArea.addEventListener('drop', (e) => {
-                    e.preventDefault();
-                    uploadArea.classList.remove('dragover');
-                    handleFileUpload(project.id, e.dataTransfer.files);
-                });
+                if (input) {
+                    input.addEventListener('change', (e) => handleFileUpload(project.id, e.target.files));
+                }
             });
         }
         
