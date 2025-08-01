@@ -338,6 +338,84 @@ async def upload_project_file(project_id: str, file: UploadFile = File(...)):
     
     return {"file_url": file_url}
 
+# GUI Projects routes
+@api_router.post("/gui-projects", response_model=GUIProject)
+async def create_gui_project(project: GUIProjectCreate):
+    project_dict = project.dict()
+    project_obj = GUIProject(**project_dict)
+    await db.gui_projects.insert_one(project_obj.dict())
+    return project_obj
+
+@api_router.get("/gui-projects", response_model=List[GUIProject])
+async def get_gui_projects():
+    projects = await db.gui_projects.find().sort("created_at", -1).to_list(100)
+    return [GUIProject(**project) for project in projects]
+
+@api_router.get("/gui-projects/{project_id}", response_model=GUIProject)
+async def get_gui_project(project_id: str):
+    project = await db.gui_projects.find_one({"id": project_id})
+    if not project:
+        raise HTTPException(status_code=404, detail="GUI project not found")
+    return GUIProject(**project)
+
+@api_router.put("/gui-projects/{project_id}", response_model=GUIProject)
+async def update_gui_project(project_id: str, project: GUIProjectUpdate):
+    existing_project = await db.gui_projects.find_one({"id": project_id})
+    if not existing_project:
+        raise HTTPException(status_code=404, detail="GUI project not found")
+    
+    update_dict = {k: v for k, v in project.dict().items() if v is not None}
+    update_dict['updated_at'] = datetime.utcnow()
+    
+    await db.gui_projects.update_one({"id": project_id}, {"$set": update_dict})
+    updated_project = await db.gui_projects.find_one({"id": project_id})
+    return GUIProject(**updated_project)
+
+@api_router.delete("/gui-projects/{project_id}")
+async def delete_gui_project(project_id: str):
+    result = await db.gui_projects.delete_one({"id": project_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="GUI project not found")
+    return {"message": "GUI project deleted"}
+
+@api_router.post("/gui-projects/{project_id}/images")
+async def upload_gui_project_image(project_id: str, file: UploadFile = File(...)):
+    if not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="File must be an image")
+    
+    project = await db.gui_projects.find_one({"id": project_id})
+    if not project:
+        raise HTTPException(status_code=404, detail="GUI project not found")
+    
+    file_url = await save_uploaded_file(file, f"gui-projects/{project_id}/images")
+    
+    # Add image to project
+    await db.gui_projects.update_one(
+        {"id": project_id}, 
+        {"$push": {"images": file_url}, "$set": {"updated_at": datetime.utcnow()}}
+    )
+    
+    return {"image_url": file_url}
+
+@api_router.post("/gui-projects/{project_id}/videos")
+async def upload_gui_project_video(project_id: str, file: UploadFile = File(...)):
+    if not file.content_type.startswith("video/"):
+        raise HTTPException(status_code=400, detail="File must be a video")
+    
+    project = await db.gui_projects.find_one({"id": project_id})
+    if not project:
+        raise HTTPException(status_code=404, detail="GUI project not found")
+    
+    file_url = await save_uploaded_file(file, f"gui-projects/{project_id}/videos")
+    
+    # Add video to project
+    await db.gui_projects.update_one(
+        {"id": project_id}, 
+        {"$push": {"videos": file_url}, "$set": {"updated_at": datetime.utcnow()}}
+    )
+    
+    return {"video_url": file_url}
+
 # Future projects routes
 @api_router.post("/future-projects", response_model=FutureProject)
 async def create_future_project(project: FutureProjectCreate):
