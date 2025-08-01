@@ -11,6 +11,7 @@ const Portfolio = () => {
   const [skills, setSkills] = useState([]);
   const [codeSnippets, setCodeSnippets] = useState([]);
   const [futureProjects, setFutureProjects] = useState([]);
+  const [guiProjects, setGuiProjects] = useState([]);
   const [expandedProject, setExpandedProject] = useState(null);
   const [expandedFutureProject, setExpandedFutureProject] = useState(null);
   const [loading, setLoading] = useState(true);
