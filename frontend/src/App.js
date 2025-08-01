@@ -165,82 +165,118 @@ const Portfolio = () => {
       <div className="container mx-auto px-6">
         <h2 className="text-4xl font-bold text-slate-800 mb-12 text-center">Projects</h2>
         
-        {/* Completed Projects */}
+        {/* GUI Modelling Projects */}
         <div className="max-w-6xl mx-auto mb-16">
-          <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">Completed Projects</h3>
-          {projects.length === 0 ? (
+          <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">GUI Modelling</h3>
+          {guiProjects.length === 0 ? (
             <div className="text-center py-8">
-              <div className="text-4xl text-green-500 mb-4">✅</div>
-              <p className="text-lg text-slate-600 mb-2">No completed projects yet</p>
-              <p className="text-slate-500">Use the admin panel to add your finished projects</p>
+              <div className="text-4xl text-blue-500 mb-4">🖥️</div>
+              <p className="text-lg text-slate-600 mb-2">No GUI modelling projects yet</p>
+              <p className="text-slate-500">Use the admin panel to add your GUI-based CAD projects</p>
             </div>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {projects.map(project => (
-                <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-green-500">
+              {guiProjects.map(project => (
+                <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-blue-500">
                   {project.images?.length > 0 && (
                     <img 
                       src={`${BACKEND_URL}/api${project.images[0]}`} 
                       alt={project.title}
-                      className="w-full h-48 object-cover cursor-pointer"
-                      onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+                      className="w-full h-48 object-cover"
                     />
                   )}
                   <div className="p-6">
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold">COMPLETED</span>
-                      <button 
-                        onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
-                        className="text-blue-600 hover:text-blue-800 text-sm font-semibold"
-                      >
-                        {expandedProject === project.id ? 'Show Less' : 'Show More'}
-                      </button>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-semibold">GUI MODELLING</span>
                     </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-2 cursor-pointer hover:text-blue-600"
-                        onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}>
-                      {project.title}
-                    </h3>
-                    <p className="text-blue-600 font-semibold mb-2">{project.role}</p>
-                    <p className="text-slate-600 mb-4">{project.summary}</p>
+                    <h3 className="text-xl font-bold text-slate-800 mb-2">{project.title}</h3>
+                    <p className="text-slate-600 mb-4">{project.description}</p>
                     
-                    {expandedProject === project.id && (
-                      <div className="mt-4 p-4 bg-gray-50 rounded-lg">
-                        <div className="mb-4">
-                          <h4 className="font-semibold text-slate-800 mb-2">Description:</h4>
-                          <p className="text-slate-600 text-sm">{project.description}</p>
+                    {project.videos?.length > 0 && (
+                      <div className="mt-4">
+                        <p className="text-sm text-slate-500 mb-2">Project Videos:</p>
+                        <div className="space-y-2">
+                          {project.videos.map((video, index) => (
+                            <video 
+                              key={index}
+                              src={`${BACKEND_URL}/api${video}`}
+                              controls
+                              className="w-full h-32 rounded"
+                            >
+                              Your browser does not support the video tag.
+                            </video>
+                          ))}
                         </div>
-                        <div className="mb-4">
-                          <h4 className="font-semibold text-slate-800 mb-2">Process:</h4>
-                          <p className="text-slate-600 text-sm">{project.process}</p>
-                        </div>
-                        <div className="mb-4">
-                          <h4 className="font-semibold text-slate-800 mb-2">Result:</h4>
-                          <p className="text-slate-600 text-sm">{project.result}</p>
-                        </div>
-                        {project.standards && (
-                          <div className="mb-4">
-                            <h4 className="font-semibold text-slate-800 mb-2">Standards:</h4>
-                            <p className="text-slate-600 text-sm">{project.standards}</p>
-                          </div>
-                        )}
-                        {project.images?.length > 1 && (
-                          <div className="mb-4">
-                            <h4 className="font-semibold text-slate-800 mb-2">All Images:</h4>
-                            <div className="grid grid-cols-2 gap-2">
-                              {project.images.map((image, index) => (
-                                <img 
-                                  key={index}
-                                  src={`${BACKEND_URL}/api${image}`} 
-                                  alt={`${project.title} - ${index + 1}`}
-                                  className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-75"
-                                  onClick={() => window.open(`${BACKEND_URL}/api${image}`, '_blank')}
-                                />
-                              ))}
-                            </div>
-                          </div>
-                        )}
                       </div>
                     )}
+                    
+                    {project.images?.length > 1 && (
+                      <div className="mt-4">
+                        <p className="text-sm text-slate-500 mb-2">Additional Images:</p>
+                        <div className="grid grid-cols-2 gap-2">
+                          {project.images.slice(1).map((image, index) => (
+                            <img 
+                              key={index + 1}
+                              src={`${BACKEND_URL}/api${image}`} 
+                              alt={`${project.title} - ${index + 2}`}
+                              className="w-full h-20 object-cover rounded cursor-pointer hover:opacity-75"
+                              onClick={() => window.open(`${BACKEND_URL}/api${image}`, '_blank')}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Code Driven Modelling Projects */}
+        <div className="max-w-6xl mx-auto mb-16">
+          <h3 className="text-2xl font-bold text-slate-800 mb-8 text-center">Code Driven Modelling</h3>
+          {projects.length === 0 ? (
+            <div className="text-center py-8">
+              <div className="text-4xl text-green-500 mb-4">💻</div>
+              <p className="text-lg text-slate-600 mb-2">No code driven projects yet</p>
+              <p className="text-slate-500">Use the admin panel to add your code-based CAD projects</p>
+            </div>
+          ) : (
+            <div className="space-y-6">
+              {projects.map(project => (
+                <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow border-l-4 border-green-500">
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="flex items-center gap-4">
+                        {project.images?.length > 0 && (
+                          <img 
+                            src={`${BACKEND_URL}/api${project.images[0]}`} 
+                            alt={project.title}
+                            className="w-20 h-20 object-cover rounded cursor-pointer"
+                            onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+                          />
+                        )}
+                        <div>
+                          <div className="flex items-center gap-2 mb-2">
+                            <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs font-semibold">CODE DRIVEN</span>
+                          </div>
+                          <h3 className="text-xl font-bold text-slate-800 mb-1 cursor-pointer hover:text-blue-600"
+                              onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}>
+                            {project.title}
+                          </h3>
+                          <p className="text-blue-600 font-semibold text-sm">{project.role}</p>
+                        </div>
+                      </div>
+                      <button 
+                        onClick={() => setExpandedProject(expandedProject === project.id ? null : project.id)}
+                        className="text-blue-600 hover:text-blue-800 font-semibold px-4 py-2 rounded hover:bg-blue-50"
+                      >
+                        {expandedProject === project.id ? 'Show Less ▲' : 'Show More ▼'}
+                      </button>
+                    </div>
+                    
+                    <p className="text-slate-600 mb-4">{project.summary}</p>
                     
                     <div className="flex flex-wrap gap-2 mb-4">
                       {project.tools_used?.map((tool, index) => (
@@ -249,21 +285,71 @@ const Portfolio = () => {
                         </span>
                       ))}
                     </div>
-                    {project.files?.length > 0 && (
-                      <div className="mt-4">
-                        <p className="text-sm text-slate-500 mb-2">Project Files:</p>
-                        <div className="flex flex-wrap gap-2">
-                          {project.files.map((file, index) => (
-                            <a
-                              key={index}
-                              href={`${BACKEND_URL}/api${file}`}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="bg-blue-100 text-blue-800 px-3 py-1 rounded text-sm hover:bg-blue-200 transition-colors"
-                            >
-                              📄 File {index + 1}
-                            </a>
-                          ))}
+                    
+                    {expandedProject === project.id && (
+                      <div className="mt-6 border-t pt-6">
+                        <div className="grid md:grid-cols-2 gap-6">
+                          <div>
+                            <h4 className="font-semibold text-slate-800 mb-3">Project Details</h4>
+                            <div className="space-y-4">
+                              <div>
+                                <h5 className="font-semibold text-slate-700 mb-2">Description:</h5>
+                                <p className="text-slate-600 text-sm">{project.description}</p>
+                              </div>
+                              <div>
+                                <h5 className="font-semibold text-slate-700 mb-2">Process:</h5>
+                                <p className="text-slate-600 text-sm">{project.process}</p>
+                              </div>
+                              <div>
+                                <h5 className="font-semibold text-slate-700 mb-2">Result:</h5>
+                                <p className="text-slate-600 text-sm">{project.result}</p>
+                              </div>
+                              {project.standards && (
+                                <div>
+                                  <h5 className="font-semibold text-slate-700 mb-2">Standards:</h5>
+                                  <p className="text-slate-600 text-sm">{project.standards}</p>
+                                </div>
+                              )}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            {project.images?.length > 1 && (
+                              <div className="mb-4">
+                                <h5 className="font-semibold text-slate-700 mb-3">Project Images:</h5>
+                                <div className="grid grid-cols-2 gap-3">
+                                  {project.images.map((image, index) => (
+                                    <img 
+                                      key={index}
+                                      src={`${BACKEND_URL}/api${image}`} 
+                                      alt={`${project.title} - ${index + 1}`}
+                                      className="w-full h-24 object-cover rounded cursor-pointer hover:opacity-75 transition-opacity"
+                                      onClick={() => window.open(`${BACKEND_URL}/api${image}`, '_blank')}
+                                    />
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                            
+                            {project.files?.length > 0 && (
+                              <div>
+                                <h5 className="font-semibold text-slate-700 mb-3">Project Files:</h5>
+                                <div className="flex flex-wrap gap-2">
+                                  {project.files.map((file, index) => (
+                                    <a
+                                      key={index}
+                                      href={`${BACKEND_URL}/api${file}`}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="bg-blue-100 text-blue-800 px-3 py-2 rounded text-sm hover:bg-blue-200 transition-colours flex items-center gap-1"
+                                    >
+                                      📄 File {index + 1}
+                                    </a>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         </div>
                       </div>
                     )}
