@@ -482,9 +482,9 @@
             
             // Show result
             if (failed === 0) {
-                showStatus(`gui-${projectId}`, `✅ Successfully uploaded ${uploaded} file(s)!`, 'success');
+                showStatus(`gui-status-${projectId}`, `✅ Successfully uploaded ${uploaded} file(s)!`, 'success');
             } else {
-                showStatus(`gui-${projectId}`, `⚠️ Uploaded ${uploaded}, failed ${failed}`, 'error');
+                showStatus(`gui-status-${projectId}`, `⚠️ Uploaded ${uploaded}, failed ${failed}`, 'error');
             }
             
             // Reload projects to show new files
