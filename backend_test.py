@@ -231,6 +231,95 @@ class DesignPortfolioAPITest(unittest.TestCase):
             self.assertIn("file_url", data)
             print("✅ Project file upload test passed")
 
+    def test_06_gui_project_crud(self):
+        """Test GUI project CRUD operations"""
+        # Create GUI project
+        response = requests.post(f"{API_URL}/gui-projects", json=self.gui_project_data)
+        self.assertEqual(response.status_code, 200)
+        created_project = response.json()
+        self.assertEqual(created_project["title"], self.gui_project_data["title"])
+        project_id = created_project["id"]
+        self.created_resources["gui_projects"].append(project_id)
+        print("✅ GUI project creation test passed")
+        
+        # Get all GUI projects
+        response = requests.get(f"{API_URL}/gui-projects")
+        self.assertEqual(response.status_code, 200)
+        projects = response.json()
+        self.assertIsInstance(projects, list)
+        self.assertTrue(any(p["id"] == project_id for p in projects))
+        print("✅ GUI projects retrieval test passed")
+        
+        # Get specific GUI project
+        response = requests.get(f"{API_URL}/gui-projects/{project_id}")
+        self.assertEqual(response.status_code, 200)
+        retrieved_project = response.json()
+        self.assertEqual(retrieved_project["id"], project_id)
+        print("✅ GUI project retrieval by ID test passed")
+        
+        # Update GUI project
+        update_data = {"title": "Updated Test GUI Project"}
+        response = requests.put(f"{API_URL}/gui-projects/{project_id}", json=update_data)
+        self.assertEqual(response.status_code, 200)
+        updated_project = response.json()
+        self.assertEqual(updated_project["title"], "Updated Test GUI Project")
+        print("✅ GUI project update test passed")
+        
+        # Delete GUI project
+        response = requests.delete(f"{API_URL}/gui-projects/{project_id}")
+        self.assertEqual(response.status_code, 200)
+        self.created_resources["gui_projects"].remove(project_id)
+        print("✅ GUI project deletion test passed")
+        
+        # Verify deletion
+        response = requests.get(f"{API_URL}/gui-projects/{project_id}")
+        self.assertEqual(response.status_code, 404)
+        print("✅ GUI project deletion verification test passed")
+
+    def test_07_gui_project_media_uploads(self):
+        """Test GUI project media upload functionality"""
+        # Create a GUI project for media uploads
+        response = requests.post(f"{API_URL}/gui-projects", json=self.gui_project_data)
+        self.assertEqual(response.status_code, 200)
+        project_id = response.json()["id"]
+        self.created_resources["gui_projects"].append(project_id)
+        
+        # Test GUI project image upload
+        with open(self.test_image.name, 'rb') as f:
+            files = {'file': ('test_gui_image.jpg', f, 'image/jpeg')}
+            response = requests.post(f"{API_URL}/gui-projects/{project_id}/images", files=files)
+            self.assertEqual(response.status_code, 200)
+            data = response.json()
+            self.assertIn("image_url", data)
+            print("✅ GUI project image upload test passed")
+        
+        # Create a temporary test video file
+        test_video = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
+        test_video.write(b"Test video content")
+        test_video.close()
+        
+        try:
+            # Test GUI project video upload
+            with open(test_video.name, 'rb') as f:
+                files = {'file': ('test_gui_video.mp4', f, 'video/mp4')}
+                response = requests.post(f"{API_URL}/gui-projects/{project_id}/videos", files=files)
+                self.assertEqual(response.status_code, 200)
+                data = response.json()
+                self.assertIn("video_url", data)
+                print("✅ GUI project video upload test passed")
+        finally:
+            # Clean up test video file
+            if os.path.exists(test_video.name):
+                os.unlink(test_video.name)
+        
+        # Verify the project now has media files
+        response = requests.get(f"{API_URL}/gui-projects/{project_id}")
+        self.assertEqual(response.status_code, 200)
+        project = response.json()
+        self.assertTrue(len(project["images"]) > 0)
+        self.assertTrue(len(project["videos"]) > 0)
+        print("✅ GUI project media verification test passed")
+
 def test_06_project_creation_specific():
     """Test specifically the project creation functionality"""
     print("\n🔍 Testing Project Creation Specifically")
