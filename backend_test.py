@@ -51,9 +51,16 @@ class DesignPortfolioAPITest(unittest.TestCase):
         self.test_pdf.write(b"%PDF-1.4\nTest PDF content")
         self.test_pdf.close()
         
+        # GUI project test data
+        self.gui_project_data = {
+            "title": "Test GUI Project",
+            "description": "A test GUI modelling project for API testing"
+        }
+        
         # Store created resources for cleanup
         self.created_resources = {
             "projects": [],
+            "gui_projects": [],
             "skills": []
         }
 
