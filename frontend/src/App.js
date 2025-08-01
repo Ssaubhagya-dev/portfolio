@@ -754,6 +754,22 @@ const Portfolio = () => {
       }
     };
 
+    const handleGUIProjectSubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await axios.post(`${API}/gui-projects`, guiProjectForm);
+        alert('GUI project created successfully!');
+        setGuiProjectForm({
+          title: '',
+          description: ''
+        });
+        fetchData();
+      } catch (error) {
+        console.error('Error creating GUI project:', error);
+        alert('Error creating GUI project');
+      }
+    };
+
     const handleSkillSubmit = async (e) => {
       e.preventDefault();
       try {
