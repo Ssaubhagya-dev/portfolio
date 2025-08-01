@@ -655,6 +655,10 @@ const Portfolio = () => {
       language: 'python',
       project_context: ''
     });
+    const [guiProjectForm, setGuiProjectForm] = useState({
+      title: '',
+      description: ''
+    });
     const [skillForm, setSkillForm] = useState({
       category: '',
       name: '',
