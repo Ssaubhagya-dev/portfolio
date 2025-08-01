@@ -472,7 +472,18 @@ def test_06_project_creation_specific():
 
 if __name__ == "__main__":
     print("🧪 Starting Design Portfolio API Tests")
-    # Run only the specific project creation test
+    print("=" * 60)
+    
+    # Test GUI project functionality specifically
+    test_gui_project_creation_specific()
+    
+    print("\n" + "=" * 60)
+    
+    # Test regular project functionality
     test_06_project_creation_specific()
-    # Or run all tests with unittest
+    
+    print("\n" + "=" * 60)
+    print("🏁 API Testing Complete")
+    
+    # Uncomment to run full test suite
     # unittest.main(verbosity=2)
