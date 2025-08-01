@@ -960,6 +960,86 @@ const Portfolio = () => {
               </div>
             )}
 
+            {/* GUI Projects Section */}
+            {adminSection === 'gui-projects' && (
+              <div className="bg-white rounded-lg shadow-lg p-8">
+                <h3 className="text-2xl font-bold text-slate-800 mb-6">Add GUI Modelling Project</h3>
+                <form onSubmit={handleGUIProjectSubmit} className="space-y-6">
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Title</label>
+                    <input
+                      type="text"
+                      value={guiProjectForm.title}
+                      onChange={(e) => setGuiProjectForm({...guiProjectForm, title: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      placeholder="e.g., Automotive Component Design"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-slate-700 font-semibold mb-2">Project Description</label>
+                    <textarea
+                      value={guiProjectForm.description}
+                      onChange={(e) => setGuiProjectForm({...guiProjectForm, description: e.target.value})}
+                      className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      rows="6"
+                      placeholder="Describe your GUI-based CAD project, the tools used, design process, and outcomes..."
+                      required
+                    />
+                  </div>
+                  <div className="bg-blue-50 p-4 rounded-lg">
+                    <p className="text-blue-800 text-sm">
+                      📸 <strong>Images & Videos:</strong> After creating this project, you'll be able to upload images and videos for it on a separate upload page.
+                    </p>
+                  </div>
+                  <button
+                    type="submit"
+                    className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colours"
+                  >
+                    Create GUI Project
+                  </button>
+                </form>
+                
+                <div className="mt-12">
+                  <h4 className="text-xl font-bold text-slate-800 mb-4">Existing GUI Projects</h4>
+                  {guiProjects.length === 0 ? (
+                    <p className="text-slate-500">No GUI projects yet. Add your first GUI project above!</p>
+                  ) : (
+                    <div className="space-y-4">
+                      {guiProjects.map(project => (
+                        <div key={project.id} className="border rounded-lg p-4 bg-gray-50">
+                          <div className="flex justify-between items-start mb-2">
+                            <h5 className="font-semibold text-slate-800">{project.title}</h5>
+                            <button
+                              onClick={async () => {
+                                if (confirm('Are you sure you want to delete this GUI project?')) {
+                                  try {
+                                    await axios.delete(`${API}/gui-projects/${project.id}`);
+                                    fetchData();
+                                  } catch (error) {
+                                    console.error('Error deleting GUI project:', error);
+                                  }
+                                }
+                              }}
+                              className="text-red-500 hover:text-red-700 text-sm"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                          <p className="text-slate-600 text-sm mb-2">{project.description.substring(0, 150)}...</p>
+                          <div className="flex items-center gap-4 text-sm text-slate-500">
+                            <span>{project.images?.length || 0} images</span>
+                            <span>{project.videos?.length || 0} videos</span>
+                            <span>Created: {new Date(project.created_at).toLocaleDateString()}</span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
             {/* Projects Section */}
             {adminSection === 'projects' && (
               <div className="bg-white rounded-lg shadow-lg p-8">
