@@ -320,6 +320,104 @@ class DesignPortfolioAPITest(unittest.TestCase):
         self.assertTrue(len(project["videos"]) > 0)
         print("✅ GUI project media verification test passed")
 
+def test_gui_project_creation_specific():
+    """Test specifically the GUI project creation functionality"""
+    print("\n🔍 Testing GUI Project Creation Specifically")
+    
+    # Test data for GUI project
+    gui_project_data = {
+        "title": "Test GUI Project",
+        "description": "A comprehensive GUI modelling project for testing media upload functionality"
+    }
+    
+    # Create GUI project
+    response = requests.post(f"{API_URL}/gui-projects", json=gui_project_data)
+    print(f"Response status code: {response.status_code}")
+    print(f"Response body: {response.text}")
+    
+    if response.status_code == 200:
+        created_project = response.json()
+        project_id = created_project["id"]
+        
+        # Verify all fields were saved correctly
+        for key, value in gui_project_data.items():
+            if key in created_project:
+                if created_project[key] == value:
+                    print(f"✅ Field '{key}' saved correctly: {value}")
+                else:
+                    print(f"❌ Field '{key}' not saved correctly. Expected: {value}, Got: {created_project[key]}")
+        
+        # Verify project appears in the list
+        list_response = requests.get(f"{API_URL}/gui-projects")
+        if list_response.status_code == 200:
+            projects = list_response.json()
+            if any(p["id"] == project_id for p in projects):
+                print("✅ GUI project appears in the projects list")
+            else:
+                print("❌ GUI project does not appear in the projects list")
+        
+        # Test image upload
+        print("\n📸 Testing Image Upload")
+        test_image = tempfile.NamedTemporaryFile(suffix=".jpg", delete=False)
+        test_image.write(b"Test image content for GUI project")
+        test_image.close()
+        
+        try:
+            with open(test_image.name, 'rb') as f:
+                files = {'file': ('test_gui_image.jpg', f, 'image/jpeg')}
+                upload_response = requests.post(f"{API_URL}/gui-projects/{project_id}/images", files=files)
+                print(f"Image upload status: {upload_response.status_code}")
+                if upload_response.status_code == 200:
+                    upload_data = upload_response.json()
+                    print(f"✅ Image uploaded successfully: {upload_data.get('image_url')}")
+                else:
+                    print(f"❌ Image upload failed: {upload_response.text}")
+        finally:
+            os.unlink(test_image.name)
+        
+        # Test video upload
+        print("\n🎥 Testing Video Upload")
+        test_video = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
+        test_video.write(b"Test video content for GUI project")
+        test_video.close()
+        
+        try:
+            with open(test_video.name, 'rb') as f:
+                files = {'file': ('test_gui_video.mp4', f, 'video/mp4')}
+                upload_response = requests.post(f"{API_URL}/gui-projects/{project_id}/videos", files=files)
+                print(f"Video upload status: {upload_response.status_code}")
+                if upload_response.status_code == 200:
+                    upload_data = upload_response.json()
+                    print(f"✅ Video uploaded successfully: {upload_data.get('video_url')}")
+                else:
+                    print(f"❌ Video upload failed: {upload_response.text}")
+        finally:
+            os.unlink(test_video.name)
+        
+        # Verify project has media files
+        print("\n🔍 Verifying Media Files")
+        verify_response = requests.get(f"{API_URL}/gui-projects/{project_id}")
+        if verify_response.status_code == 200:
+            project = verify_response.json()
+            print(f"✅ Project has {len(project.get('images', []))} images")
+            print(f"✅ Project has {len(project.get('videos', []))} videos")
+            
+            # Print the media URLs for verification
+            for i, image_url in enumerate(project.get('images', [])):
+                print(f"  Image {i+1}: {image_url}")
+            for i, video_url in enumerate(project.get('videos', [])):
+                print(f"  Video {i+1}: {video_url}")
+        
+        # Clean up - delete the project
+        delete_response = requests.delete(f"{API_URL}/gui-projects/{project_id}")
+        if delete_response.status_code == 200:
+            print("✅ GUI project successfully deleted")
+        else:
+            print(f"❌ Failed to delete GUI project: {delete_response.status_code}")
+    else:
+        print(f"❌ Failed to create GUI project: {response.status_code}")
+        print(f"Error details: {response.text}")
+
 def test_06_project_creation_specific():
     """Test specifically the project creation functionality"""
     print("\n🔍 Testing Project Creation Specifically")
