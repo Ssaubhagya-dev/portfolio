@@ -836,7 +836,8 @@ const Portfolio = () => {
                 <div className="flex flex-wrap gap-2">
                   {[
                     { id: 'profile', label: 'Personal Details' },
-                    { id: 'projects', label: 'Projects' },
+                    { id: 'gui-projects', label: 'GUI Projects' },
+                    { id: 'projects', label: 'Code Projects' },
                     { id: 'future-projects', label: 'Future Projects' },
                     { id: 'skills', label: 'Skills' },
                     { id: 'code', label: 'Code Snippets' }
