@@ -445,7 +445,7 @@
             const fileArray = Array.from(files);
             if (fileArray.length === 0) return;
             
-            showStatus(`gui-${projectId}`, `⏳ Uploading ${fileArray.length} file(s)...`, 'loading');
+            showStatus(`gui-status-${projectId}`, `⏳ Uploading ${fileArray.length} file(s)...`, 'loading');
             
             let uploaded = 0;
             let failed = 0;
